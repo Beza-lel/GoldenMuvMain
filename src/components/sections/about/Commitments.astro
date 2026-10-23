@@ -1,0 +1,44 @@
+---
+import commit1 from '../../../assets/images/about/commit-1.jpg';
+import commit2 from '../../../assets/images/about/commit-2.jpg';
+import { commitments } from '../../../data/about';
+import Photo from '../../ui/Photo.astro';
+---
+
+<section class="about-section about-commitments" id="commitments" aria-labelledby="commitments-title">
+	<div class="about-container">
+		<div class="about-commitments-heading">
+			<h2 id="commitments-title" class="about-section-title">What We Commit To</h2>
+		</div>
+
+		<div class="about-commitment-row about-commitment-row-you">
+			<div class="about-commitment-copy">
+				<h3>To You</h3>
+				<ul>
+					{commitments.toYou.map((text) => <li>{text}</li>)}
+				</ul>
+			</div>
+			<Photo
+				src={commit1}
+				alt="A facilitator presenting a leadership session on emotional intelligence"
+				sizes="(min-width: 960px) 44vw, 100vw"
+				class="about-image about-commitment-image"
+			/>
+		</div>
+
+		<div class="about-commitment-row about-commitment-row-excellence">
+			<Photo
+				src={commit2}
+				alt="A GLA participant speaking in front of a strategic thinking presentation"
+				sizes="(min-width: 960px) 38vw, 100vw"
+				class="about-image about-commitment-image"
+			/>
+			<div class="about-commitment-copy">
+				<h3>To Excellence</h3>
+				<ul>
+					{commitments.toExcellence.map((text) => <li>{text}</li>)}
+				</ul>
+			</div>
+		</div>
+	</div>
+</section>

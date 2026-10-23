@@ -1,0 +1,19 @@
+---
+import type { IconName } from '../../lib/icons';
+import Card from './Card.astro';
+import IconTile from './IconTile.astro';
+
+interface Props {
+	icon: IconName;
+	title: string;
+	description: string;
+}
+
+const { icon, title, description } = Astro.props;
+---
+
+<Card class="flex h-full flex-col items-start gap-[15px] p-[33px]">
+	<IconTile icon={icon} />
+	<h3 class="pt-2 text-2xl leading-snug font-semibold text-heading">{title}</h3>
+	<p class="leading-[1.6] text-bark">{description}</p>
+</Card>

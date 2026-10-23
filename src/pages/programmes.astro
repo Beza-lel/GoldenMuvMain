@@ -1,0 +1,223 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../components/ui/Button.astro';
+import Layout from '../layouts/Layout.astro';
+import { programmes } from '../data/programmes';
+import '../styles/programmes.css';
+
+const programme = (id: string) => programmes.find((item) => item.id === id)!;
+const ilp = programme('ilp');
+const nlp = programme('nlp');
+const slm = programme('slm');
+const ccp = programme('ccp');
+const coaching = programme('coaching');
+const corporate = programme('corporate-learning');
+
+const programmeLabels: Record<string, string> = {
+	ilp: 'International Leadership Programme',
+	nlp: 'National Leadership Programme',
+	slm: 'Strategic Leadership Masterclass',
+	ccp: 'Consulting Capability Programme',
+	coaching: 'Executive Coaching',
+	'corporate-learning': 'Corporate Learning',
+};
+
+const metaItems = (meta?: string) => meta?.split('|').map((item) => item.trim()).filter(Boolean) ?? [];
+---
+
+<Layout
+	title="Programmes | GoldenMuv Learning Academy"
+	description="Explore Golden Muv Academy leadership programmes, consulting capability, executive coaching and corporate learning."
+>
+	<div class="programmes-page">
+		<header class="programmes-directory" id="programmes">
+			<div class="container-page">
+				<div class="programmes-directory-heading">
+					<h1 id="programmes-title">GLA <span>Programmes</span></h1>
+				</div>
+				<nav class="programmes-index" aria-label="Jump to a programme">
+					{programmes.map((item) => (
+						<a href={`#${item.id}`}>
+							<span>{programmeLabels[item.id] ?? item.title}</span>
+							<span class="programmes-index-arrow" aria-hidden="true">↘</span>
+						</a>
+					))}
+				</nav>
+			</div>
+		</header>
+
+		<section class="programmes-flagship" id={ilp.id} aria-labelledby="ilp-title">
+			<div class="container-page">
+				<div class="programmes-flagship-layout">
+					<figure class="programmes-flagship-figure">
+						<Image
+							src={ilp.image}
+							alt={ilp.imageAlt}
+							widths={[640, 960, 1440]}
+							sizes="(min-width: 1024px) 52vw, 100vw"
+							loading="eager"
+							fetchpriority="high"
+							class="programmes-flagship-image"
+						/>
+					</figure>
+					<div class="programmes-flagship-copy">
+						<p class="programmes-overline">International Leadership Programme</p>
+						<h2 id="ilp-title" aria-label={ilp.title}>
+							{(ilp.headingLines ?? [ilp.title]).map((line) => <span class="programmes-heading-line">{line}{' '}</span>)}
+						</h2>
+						<div class="programmes-body">
+							{ilp.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						{ilp.meta && (
+							<ul class="programmes-meta" aria-label="Programme details">
+								{metaItems(ilp.meta).map((item) => <li>{item}</li>)}
+							</ul>
+						)}
+						<Button href={ilp.cta.href} variant="outline-light" size="lg" class="programmes-cta">
+							{ilp.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="programmes-leadership" aria-label="Leadership programmes">
+			<div class="container-page">
+				<div class="programmes-leadership-grid">
+					<article class="programmes-module" id={nlp.id} aria-labelledby="nlp-title">
+						<figure class="programmes-module-figure">
+							<Image
+								src={nlp.image}
+								alt={nlp.imageAlt}
+								widths={[480, 800, 1200]}
+								sizes="(min-width: 1024px) 42vw, 100vw"
+								class="programmes-module-image"
+							/>
+						</figure>
+						<div class="programmes-module-heading">
+							<p class="programmes-module-code">NLP</p>
+							<h2 id="nlp-title">{nlp.title}</h2>
+						</div>
+						<div class="programmes-module-copy">
+							{nlp.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						<Button href={nlp.cta.href} variant="outline" class="programmes-text-link">
+							{nlp.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</article>
+
+					<article class="programmes-module" id={slm.id} aria-labelledby="slm-title">
+						<figure class="programmes-module-figure">
+							<Image
+								src={slm.image}
+								alt={slm.imageAlt}
+								widths={[480, 800, 1200]}
+								sizes="(min-width: 1024px) 42vw, 100vw"
+								class="programmes-module-image"
+							/>
+						</figure>
+						<div class="programmes-module-heading">
+							<p class="programmes-module-code">SLM</p>
+							<h2 id="slm-title">{slm.title}</h2>
+						</div>
+						<div class="programmes-module-copy">
+							{slm.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						<Button href={slm.cta.href} variant="outline" class="programmes-text-link">
+							{slm.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section class="programmes-consulting" id={ccp.id} aria-labelledby="ccp-title">
+			<div class="container-page">
+				<div class="programmes-consulting-layout">
+					<div class="programmes-consulting-copy">
+						<p class="programmes-overline">Consulting Capability Programme</p>
+						<h2 id="ccp-title" aria-label={ccp.title}>
+							{(ccp.headingLines ?? [ccp.title]).map((line) => <span class="programmes-heading-line">{line}{' '}</span>)}
+						</h2>
+						<div class="programmes-body">
+							{ccp.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						{ccp.meta && (
+							<ul class="programmes-meta programmes-meta--light" aria-label="Programme details">
+								{metaItems(ccp.meta).map((item) => <li>{item}</li>)}
+							</ul>
+						)}
+						<Button href={ccp.cta.href} variant="outline-light" size="lg" class="programmes-cta">
+							{ccp.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</div>
+					<figure class="programmes-consulting-figure">
+						<Image
+							src={ccp.image}
+							alt={ccp.imageAlt}
+							widths={[640, 960, 1440]}
+							sizes="(min-width: 1024px) 48vw, 100vw"
+							class="programmes-consulting-image"
+						/>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="programmes-coaching" id={coaching.id} aria-labelledby="coaching-title">
+			<div class="container-page">
+				<div class="programmes-coaching-layout">
+					<div class="programmes-coaching-copy">
+						<p class="programmes-overline programmes-overline--light">Executive Coaching</p>
+						<h2 id="coaching-title" aria-label={coaching.title}>
+							{(coaching.headingLines ?? [coaching.title]).map((line) => <span class="programmes-heading-line">{line}{' '}</span>)}
+						</h2>
+						<div class="programmes-body">
+							{coaching.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						{coaching.meta && (
+							<ul class="programmes-meta programmes-meta--light" aria-label="Coaching details">
+								{metaItems(coaching.meta).map((item) => <li>{item}</li>)}
+							</ul>
+						)}
+						<Button href={coaching.cta.href} variant="outline-light" size="lg" class="programmes-cta">
+							{coaching.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</div>
+					<figure class="programmes-coaching-figure">
+						<Image
+							src={coaching.image}
+							alt={coaching.imageAlt}
+							widths={[480, 800, 1200]}
+							sizes="(min-width: 1024px) 46vw, 100vw"
+							class="programmes-coaching-image"
+						/>
+					</figure>
+				</div>
+			</div>
+		</section>
+
+		<section class="programmes-corporate" id={corporate.id} aria-labelledby="corporate-title">
+			<div class="container-page">
+				<div class="programmes-corporate-layout">
+					<figure class="programmes-corporate-figure">
+						<Image
+							src={corporate.image}
+							alt={corporate.imageAlt}
+							widths={[480, 800, 1200]}
+							sizes="(min-width: 1024px) 50vw, 100vw"
+							class="programmes-corporate-image"
+						/>
+					</figure>
+					<div class="programmes-corporate-copy">
+						<p class="programmes-overline">Corporate Learning</p>
+						<h2 id="corporate-title">{corporate.title}</h2>
+						<Button href={corporate.cta.href} variant="solid" size="sm" class="programmes-cta">
+							{corporate.cta.label} <span aria-hidden="true">↗</span>
+						</Button>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+</Layout>

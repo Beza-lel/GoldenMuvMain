@@ -1,0 +1,26 @@
+---
+interface Item {
+	title: string;
+	description?: string;
+}
+
+interface Props {
+	items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<ol class="flex flex-col gap-6">
+	{
+		items.map((item, index) => (
+			<li class="flex items-start gap-4">
+				<span class="pt-1 leading-6 text-bronze tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+				<div>
+					<h3 class="text-2xl leading-snug font-semibold text-gold-deep">{item.title}</h3>
+					{item.description && <p class="max-w-[36rem] leading-[1.6] text-bark">{item.description}</p>}
+				</div>
+			</li>
+		))
+	}
+</ol>

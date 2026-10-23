@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from '../../ui/Button.astro';
+import Heading from '../../ui/Heading.astro';
+import Icon from '../../ui/Icon.astro';
+import Section from '../../ui/Section.astro';
+
+interface Props {
+	title: string;
+	body: string;
+	image: ImageMetadata;
+	imageAlt: string;
+	/** Which side the image sits on at desktop. */
+	imageSide: 'left' | 'right';
+	/** CSS `object-position` for the image, when the subject is not centred. */
+	imagePosition?: string;
+	/** Adds the consultation button under the copy. */
+	cta?: boolean;
+}
+
+const { title, body, image, imageAlt, imageSide, imagePosition, cta } = Astro.props;
+
+// Column widths and image sizes are taken from the two layouts in the Figma template.
+const layouts = {
+	left: {
+		wrapper: 'max-w-[1141px] lg:grid-cols-[444fr_569fr] lg:gap-16 xl:gap-32',
+		image: 'aspect-[444/241] lg:order-first',
+		sizes: '(min-width: 1024px) 444px, 100vw',
+	},
+	right: {
+		wrapper: 'max-w-[913px] lg:grid-cols-[386fr_459fr] lg:gap-[68px]',
+		image: 'aspect-[459/329] lg:order-last',
+		sizes: '(min-width: 1024px) 459px, 100vw',
+	},
+};
+const layout = layouts[imageSide];
+---
+
+<Section background="surface" spacing="sm">
+	<div class:list={['mx-auto grid items-center gap-10', layout.wrapper]}>
+		<div class="flex flex-col items-start gap-6">
+			<Heading look="feature" class="text-bark">{title}</Heading>
+			<p class="leading-[1.8] text-bark">{body}</p>
+			{
+				cta && (
+					<Button href="/#contact">
+						<Icon name="calendar" size={16} />
+						Schedule a Consultation
+					</Button>
+				)
+			}
+		</div>
+
+		<div class:list={['w-full overflow-hidden rounded-lg bg-placeholder', layout.image]}>
+			<Image
+				src={image}
+				alt={imageAlt}
+				widths={[480, 960]}
+				sizes={layout.sizes}
+				class="size-full object-cover"
+				style={imagePosition ? `object-position:${imagePosition}` : undefined}
+			/>
+		</div>
+	</div>
+</Section>

@@ -1,0 +1,20 @@
+---
+import { learningPrinciple } from '../../../data/methodology';
+---
+
+	<section class="methodology-principle" id="learning-principle" aria-labelledby="learning-principle-title">
+	<div class="methodology-container methodology-principle-layout">
+		<div class="methodology-principle-heading">
+			<p class="methodology-eyebrow methodology-eyebrow-light">{learningPrinciple.title}</p>
+			<h2 id="learning-principle-title">{learningPrinciple.subtitle}</h2>
+		</div>
+		<div class="methodology-principle-copy">
+			{learningPrinciple.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+			<ul class="methodology-principle-points" aria-label="Learning connects to">
+				<li>Real experience</li>
+				<li>Peer dialogue</li>
+				<li>Reflection and application</li>
+			</ul>
+		</div>
+	</div>
+	</section>

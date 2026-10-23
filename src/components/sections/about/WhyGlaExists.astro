@@ -1,0 +1,51 @@
+---
+import why1 from '../../../assets/images/about/why-1.jpg';
+import why2 from '../../../assets/images/about/why-2.jpg';
+import { gapStory } from '../../../data/about';
+import Photo from '../../ui/Photo.astro';
+---
+
+<section class="about-section about-gap" id="why-gla-exists" aria-labelledby="gap-title">
+	<div class="about-container">
+		<div class="about-gap-intro">
+			<div>
+				<p class="about-eyebrow">Why GLA Exists</p>
+				<h2 id="gap-title" class="about-section-title about-gap-title">The Institutional Credibility Gap</h2>
+			</div>
+			<p class="about-gap-lead">{gapStory.introduction}</p>
+		</div>
+
+		<ol class="about-gap-list">
+			{
+				gapStory.challenges.map((challenge, index) => (
+					<li class="about-gap-item">
+						<span class="about-gap-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+						<h3>{challenge.title}</h3>
+						<p>{challenge.description}</p>
+					</li>
+				))
+			}
+		</ol>
+
+		<div class="about-gap-response">
+			<div class="about-gap-response-copy">
+				<h3>{gapStory.resolution}</h3>
+				<p>{gapStory.response}</p>
+			</div>
+			<div class="about-gap-images" aria-label="GLA programme participants">
+				<Photo
+					src={why1}
+					alt="Programme participants and faculty posing for a group photo"
+					sizes="(min-width: 960px) 25vw, 100vw"
+					class="about-image about-gap-photo"
+				/>
+				<Photo
+					src={why2}
+					alt="Participants seated around tables during a GLA training session"
+					sizes="(min-width: 960px) 25vw, 100vw"
+					class="about-image about-gap-photo"
+				/>
+			</div>
+		</div>
+	</div>
+</section>

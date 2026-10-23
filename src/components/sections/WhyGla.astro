@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import whyGla from '../../assets/images/why-gla.jpg';
+import { whyItems } from '../../data/home';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-why" id="why-gla" aria-labelledby="why-gla-title">
+	<div class="container-page home-why-layout">
+		<figure class="home-why-image-wrap">
+			<Image
+				src={whyGla}
+				alt="GLA leaders in conversation during a programme session"
+				widths={[640, 960, 1280]}
+				sizes="(min-width: 900px) 48vw, 100vw"
+				loading="lazy"
+				class="home-why-image"
+			/>
+		</figure>
+		<div class="home-why-content">
+			<div class="home-section-intro">
+				<span class="home-section-mark" aria-hidden="true"></span>
+				<Heading id="why-gla-title" class="home-section-title">Why GLA</Heading>
+			</div>
+			<ul class="home-pillar-list">
+				{whyItems.map((item, index) => (
+					<li>
+						<span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+						<p>{item.title}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>

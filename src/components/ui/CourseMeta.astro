@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	duration: string;
+	delivery: string;
+	scheduling: string;
+	/** `hero` runs the three items in a row at 14px, `card` stacks them in a two-column grid at 12px. */
+	size?: 'hero' | 'card';
+}
+
+const { duration, delivery, scheduling, size = 'hero' } = Astro.props;
+
+const layouts = {
+	hero: 'flex flex-wrap gap-x-2 gap-y-2 text-sm',
+	card: 'grid grid-cols-2 gap-4 text-label',
+};
+
+const divided = 'border-l border-[#aeaeae] pl-2';
+---
+
+<ul class:list={['font-ui font-semibold text-white/64', layouts[size]]}>
+	<li class="flex items-center gap-2 leading-[12px] sm:min-w-[130px]">
+		<Icon name="clock" size={15} />
+		<span>{duration}</span>
+	</li>
+	<li class:list={[divided, 'leading-[12px]', size === 'hero' && 'sm:min-w-[130px]']}>{delivery}</li>
+	<li class:list={[divided, 'leading-[12px]', size === 'hero' ? 'sm:min-w-[130px]' : 'col-span-2']}>{scheduling}</li>
+</ul>

@@ -1,0 +1,35 @@
+---
+import Card from './Card.astro';
+
+interface Props {
+	label: string;
+	tone?: 'light' | 'dark';
+	/** Accessible text for the figure when the visual treatment is custom (e.g. ₦). */
+	valueLabel?: string;
+}
+
+const { label, tone = 'light', valueLabel } = Astro.props;
+const dark = tone === 'dark';
+---
+
+<Card tone={dark ? 'dark' : 'light'} class="flex min-h-[220px] w-full items-center justify-center p-8">
+	<div class="w-full max-w-[351px]">
+		<p
+			class:list={[
+				'text-7xl leading-none font-normal sm:text-stat',
+				dark ? 'text-white/96' : 'text-ink-soft',
+			]}
+			aria-label={valueLabel}
+		>
+			<slot />
+		</p>
+		<p
+			class:list={[
+				'mt-[31px] text-h3 leading-normal font-semibold',
+				dark ? 'text-white/64' : 'text-ink-muted',
+			]}
+		>
+			{label}
+		</p>
+	</div>
+</Card>

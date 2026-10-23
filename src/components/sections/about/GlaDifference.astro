@@ -1,0 +1,40 @@
+---
+import difference from '../../../assets/images/about/difference.jpg';
+import { deserve } from '../../../data/about';
+import Button from '../../ui/Button.astro';
+import Photo from '../../ui/Photo.astro';
+---
+
+<section class="about-difference" id="difference" aria-labelledby="difference-title">
+	<div class="about-container about-difference-layout">
+		<div class="about-difference-copy">
+			<p class="about-difference-eyebrow">The GLA Difference</p>
+			<h2 id="difference-title">We believe professionals deserve:</h2>
+			<ul class="about-deserve-list">
+				{deserve.map((item) => <li>{item}</li>)}
+			</ul>
+			<div class="about-difference-promise">
+				<p>We provide all of this.</p>
+				<p>
+					Whether you’re stepping into greater responsibility, deepening your leadership, or building a
+					consulting career, GLA develops the capability that creates lasting institutional impact.
+				</p>
+			</div>
+			<nav class="about-difference-actions" aria-label="Explore GLA pathways">
+				<Button href="/#begin" size="lg">Find Your Pathway <span aria-hidden="true">↗</span></Button>
+				<Button href="/programmes" variant="outline-light" size="lg">
+					Explore Programmes <span aria-hidden="true">↗</span>
+				</Button>
+				<Button href="/#contact" variant="outline-light" size="lg">
+					Schedule Consultation <span aria-hidden="true">↗</span>
+				</Button>
+			</nav>
+		</div>
+		<Photo
+			src={difference}
+			alt="A facilitator presenting at a Strategic Leadership Masterclass"
+			sizes="(min-width: 960px) 36vw, 100vw"
+			class="about-image about-difference-image"
+		/>
+	</div>
+</section>

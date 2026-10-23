@@ -1,0 +1,56 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'solid' | 'outline' | 'outline-light';
+type Size = 'sm' | 'lg' | 'block';
+
+interface Props extends Omit<HTMLAttributes<'a'>, 'class'> {
+	variant?: Variant;
+	size?: Size;
+	/** Renders an <a> when set, otherwise a <button>. */
+	href?: string;
+	type?: 'button' | 'submit' | 'reset';
+	class?: string;
+}
+
+const {
+	variant = 'solid',
+	size = 'sm',
+	href,
+	type = 'button',
+	class: className,
+	...rest
+} = Astro.props;
+
+const variants: Record<Variant, string> = {
+	solid: 'border-primary bg-primary text-white hover:border-primary-hover hover:bg-primary-hover',
+	outline: 'border-primary text-primary-hover hover:bg-primary hover:text-white',
+	'outline-light': 'border-white text-white hover:bg-white hover:text-ink',
+};
+
+const sizes: Record<Size, string> = {
+	sm: 'px-6 py-[11px] text-label font-medium tracking-label',
+	lg: 'px-8 py-4 text-label font-semibold tracking-label',
+	block: 'w-full py-[11px] text-base font-semibold shadow-md',
+};
+
+const classes = [
+	'inline-flex cursor-pointer items-center justify-center gap-2 rounded-none border whitespace-nowrap transition-colors',
+	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+	variants[variant],
+	sizes[size],
+	className,
+];
+---
+
+{
+	href ? (
+		<a href={href} class:list={classes} {...rest}>
+			<slot />
+		</a>
+	) : (
+		<button type={type} class:list={classes} {...(rest as HTMLAttributes<'button'>)}>
+			<slot />
+		</button>
+	)
+}

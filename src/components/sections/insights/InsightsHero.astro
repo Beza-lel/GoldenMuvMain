@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { insightsHero } from '../../../data/insights';
+
+const { image, title, subtitle } = insightsHero;
+---
+
+<section class="insights-hero" aria-labelledby="insights-title">
+	<Image
+		src={image}
+		alt=""
+		widths={[768, 1280, 1920]}
+		sizes="100vw"
+		loading="eager"
+		fetchpriority="high"
+		class="insights-hero-image"
+	/>
+	<div class="insights-hero-shade" aria-hidden="true"></div>
+	<div class="container-page insights-hero-inner">
+		<p class="insights-eyebrow">Goldenmuv Leadership Academy · Insights</p>
+		<h1 id="insights-title">{title}</h1>
+		<p class="insights-hero-subtitle">{subtitle}</p>
+		<a class="insights-hero-link" href="#featured-perspectives">Explore perspectives <span aria-hidden="true">↓</span></a>
+	</div>
+</section>
+
+<nav class="insights-index" aria-label="Insights page sections">
+	<div class="container-page insights-index-inner">
+		<a href="#featured-perspectives">Perspectives</a>
+		<a href="#framework-deep-dives">Framework deep-dives</a>
+		<a href="#programme-films">Programme films</a>
+	</div>
+</nav>

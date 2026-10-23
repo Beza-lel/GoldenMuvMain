@@ -1,0 +1,18 @@
+---
+import FeaturedPerspectives from '../components/sections/insights/FeaturedPerspectives.astro';
+import FrameworkDeepDives from '../components/sections/insights/FrameworkDeepDives.astro';
+import InsightsHero from '../components/sections/insights/InsightsHero.astro';
+import PastProgrammes from '../components/sections/insights/PastProgrammes.astro';
+import Layout from '../layouts/Layout.astro';
+import '../styles/insights.css';
+---
+
+<Layout
+	title="Insights | GoldenMuv Learning Academy"
+	description="Perspectives on leadership, institutional performance and professional development from GLA."
+>
+	<InsightsHero />
+	<FeaturedPerspectives />
+	<FrameworkDeepDives />
+	<PastProgrammes />
+</Layout>

@@ -1,0 +1,82 @@
+---
+import { site } from '../../data/site';
+import Button from '../ui/Button.astro';
+import Field from '../ui/Field.astro';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="home-contact" id="contact" aria-labelledby="contact-title">
+	<div class="container-page">
+		<div class="home-section-intro">
+			<span class="home-section-mark" aria-hidden="true"></span>
+			<Heading id="contact-title" class="home-section-title">Connect With Us.</Heading>
+		</div>
+
+		<div class="home-contact-layout">
+			<div class="home-contact-details">
+				<p class="home-contact-intro">
+					Every great transformation begins with a conversation. Speak with our team today to see how we
+					can help your thrive.
+				</p>
+
+				<div class="home-contact-facts">
+					<ul class="home-contact-list">
+						<li>
+							<Icon name="phone" size={28} />
+							<span>
+								<a href={`tel:${site.phones[0]}`} class="hover:text-primary">{site.phones[0]}</a>
+								&nbsp;or&nbsp;
+								<a href={`tel:${site.phones[1]}`} class="hover:text-primary">{site.phones[1]}</a>
+							</span>
+						</li>
+						<li>
+							<span class="home-contact-location-icon">
+								<Icon name="location" size={14} />
+							</span>
+							<address>{site.address}</address>
+						</li>
+					</ul>
+
+					<ul class="home-contact-socials">
+						{
+							site.socials.map((social) => (
+								<li>
+									{social.href ? (
+										<a
+											href={social.href}
+											aria-label={social.label}
+											class="block transition-opacity hover:opacity-70"
+										>
+											<Icon name={social.icon} size={32} />
+										</a>
+									) : (
+										<span
+											role="img"
+											aria-label={`${social.label} (coming soon)`}
+											title="Coming soon"
+											class="block cursor-not-allowed opacity-50"
+										>
+											<Icon name={social.icon} size={32} />
+										</span>
+									)}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+
+			<!-- TODO: point `action` at a real endpoint once form handling exists. -->
+			<form method="post" class="home-contact-form">
+				<div class="home-contact-fields">
+					<Field name="name" label="Full Name" autocomplete="name" required />
+					<Field name="phone" label="Phone Number" type="tel" autocomplete="tel" />
+				</div>
+				<Field name="email" label="Email Address" type="email" autocomplete="email" required />
+				<Field name="message" label="Message" type="textarea" required />
+				<Button type="submit" size="block">Send Message</Button>
+			</form>
+		</div>
+	</div>
+</section>

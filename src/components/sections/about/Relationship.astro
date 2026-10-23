@@ -1,0 +1,32 @@
+---
+import relationship from '../../../assets/images/about/relationship.jpg';
+import Photo from '../../ui/Photo.astro';
+---
+
+<section class="about-section about-relationship" id="relationship" aria-labelledby="relationship-title">
+	<div class="about-container about-relationship-layout">
+		<Photo
+			src={relationship}
+			alt="Two Goldenmuv leaders smiling together in an office"
+			sizes="(min-width: 960px) 46vw, 100vw"
+			class="about-image about-relationship-image"
+		/>
+		<div class="about-relationship-copy">
+			<p class="about-eyebrow">Goldenmuv Relationship</p>
+			<h2 id="relationship-title" class="about-section-title">Two Sides of the Same Coin</h2>
+			<div class="about-relationship-pair">
+				<p>
+					<strong>Goldenmuv Premium Consulting</strong> advises institutions (corporations, governments,
+					nonprofits) on strategy, organizational transformation and institutional performance.
+				</p>
+				<p>
+					<strong>Goldenmuv Learning Academy</strong> develops the professionals who lead and advise those
+					institutions.
+				</p>
+			</div>
+			<p class="about-relationship-close">
+				The same methodology, the same professional excellence standards, not abstract theory.
+			</p>
+		</div>
+	</div>
+</section>

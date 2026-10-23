@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import beginTeam from '../../assets/images/begin-team.jpg';
+import { beginItems } from '../../data/home';
+import Heading from '../ui/Heading.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section class="home-begin" id="begin" aria-labelledby="assessment">
+	<div class="container-page">
+		<div class="home-section-intro">
+			<span class="home-section-mark" aria-hidden="true"></span>
+			<Heading id="assessment" class="home-section-title">Begin Where You Are</Heading>
+		</div>
+
+		<div class="home-begin-layout">
+			<figure class="home-begin-image-wrap">
+				<Image
+					src={beginTeam}
+					alt="Four GLA professionals in suits seated and standing together"
+					widths={[640, 960, 1280]}
+					sizes="(min-width: 900px) 42vw, 100vw"
+					loading="lazy"
+					class="home-begin-image"
+				/>
+			</figure>
+			<ul class="home-resource-list">
+				{
+					beginItems.map((item) => (
+						<li>
+							<article
+								id={item.cta.href === '#perspective' ? 'perspective' : undefined}
+								class="home-resource"
+							>
+								<span class="home-resource-icon" aria-hidden="true">
+									<Icon name={item.icon} size={28} />
+								</span>
+								<div class="home-resource-copy">
+									<h3>{item.title}</h3>
+									<p>{item.description}</p>
+									<a
+										href={item.cta.href}
+										class:list={[
+											'home-resource-link',
+											item.cta.variant === 'solid' ? 'home-resource-link-primary' : undefined,
+										]}
+									>
+										{item.cta.label}<span aria-hidden="true">↗</span>
+									</a>
+								</div>
+							</article>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>

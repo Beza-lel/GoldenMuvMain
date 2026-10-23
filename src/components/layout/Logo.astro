@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import dark from '../../assets/brand/logo.svg';
+import light from '../../assets/brand/logo-light.svg';
+
+interface Props {
+	/** `light` is the white version for dark backgrounds. */
+	tone?: 'dark' | 'light';
+	/** Use `eager` for the logo in the first viewport; the footer logo can stay lazy. */
+	loading?: 'eager' | 'lazy';
+	class?: string;
+}
+
+const { tone = 'dark', loading = 'lazy', class: className } = Astro.props;
+const asset = tone === 'light' ? light : dark;
+---
+
+<Image
+	src={asset}
+	alt="GoldenMuv Leadership Academy"
+	loading={loading}
+	class:list={['h-auto', className]}
+/>

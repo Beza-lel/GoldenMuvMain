@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens, taken from the GoldenMuv Figma file.
+ * Everything in @theme becomes both a CSS variable and a Tailwind utility,
+ * e.g. --color-primary -> bg-primary / text-primary / border-primary.
+ */
+@theme inline {
+	/*
+	 * Fonts are registered in astro.config.mjs and loaded with <Font /> in the layout.
+	 * The design uses Eina 01 (licensed), Figtree is the closest free match.
+	 */
+	--font-sans: var(--font-figtree);
+	--font-ui: var(--font-inter);
+}
+
+@theme {
+	/* Brand */
+	--color-primary: #8b6f47;
+	--color-primary-hover: #755b38;
+	--color-gold: #c9a347;
+	--color-gold-tint: rgb(201 163 71 / 0.16);
+	--color-gold-deep: #705731;
+	--color-bronze: #775a00;
+	--color-umber: #6f4e37;
+
+	/* Text */
+	--color-ink: #252012;
+	--color-heading: #1b1c1c;
+	--color-ink-muted: rgb(37 32 18 / 0.64);
+	--color-ink-soft: rgb(37 32 18 / 0.76);
+	--color-bark: #4e453b;
+	--color-bark-muted: rgb(78 69 59 / 0.8);
+	--color-body: #5c5c5c;
+	--color-eyebrow: #292929;
+
+	/* Surfaces */
+	--color-surface: #eeeeee;
+	--color-surface-soft: #f8f8f8;
+	--color-surface-light: #fafafa;
+	--color-surface-sunken: #e1e1e1;
+	--color-placeholder: #e0e0e0;
+	--color-footer: #655142;
+
+	/* Lines */
+	--color-line: rgb(78 69 59 / 0.24);
+	--color-field-border: rgb(78 69 59 / 0.32);
+	--color-card-border: rgb(209 196 183 / 0.3);
+	--color-card-border-strong: rgb(209 196 183 / 0.5);
+	--color-panel-border: rgb(78 69 59 / 0.12);
+	--color-flow-border: #dbdad9;
+	--color-line-soft: rgb(37 32 18 / 0.08);
+
+	/* Type scale */
+	--text-display: 4rem;
+	--text-display--line-height: 1.2;
+	--text-h2: 3rem;
+	--text-h2--line-height: 1.2;
+	--text-stat: 6rem;
+	--text-stat--line-height: 1;
+	--text-stat-currency: 4rem;
+	--text-stat-currency--line-height: 1;
+	--text-h3: 1.25rem;
+	--text-h3--line-height: 1.2;
+	--text-label: 0.75rem;
+	--text-label--line-height: 1;
+
+	--tracking-label: 0.1em;
+
+	--animate-marquee: marquee 40s linear infinite;
+	@keyframes marquee {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+		background: var(--color-surface);
+	}
+
+	body {
+		@apply bg-surface font-sans text-base text-ink antialiased;
+		line-height: 1.65;
+		min-width: 320px;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+
+	button,
+	a {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-primary-hover);
+		outline-offset: 4px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	/* Page gutters that match the Figma side padding at 1513px, collapsing on small screens. */
+	.container-page {
+		@apply mx-auto w-full max-w-[1320px] px-6 md:px-10 xl:px-0;
+	}
+
+	.editorial-rule {
+		width: 3.5rem;
+		height: 2px;
+		background: var(--color-gold);
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 40;
+		border-bottom: 1px solid var(--color-line-soft);
+		background: rgb(238 238 238 / 0.96);
+		backdrop-filter: blur(14px);
+	}
+
+	.home-hero h1 {
+		max-width: 11ch;
+		font-size: clamp(3rem, 6.4vw, 5.5rem);
+		font-weight: 600;
+		line-height: 0.99;
+		letter-spacing: -0.045em;
+	}
+
+	.home-hero-copy {
+		max-width: 58ch;
+		font-size: clamp(1rem, 1.5vw, 1.125rem);
+		line-height: 1.75;
+		color: rgb(255 255 255 / 0.88);
+	}
+
+	.photo-frame {
+		position: relative;
+		isolation: isolate;
+	}
+
+	.photo-frame::after {
+		position: absolute;
+		z-index: -1;
+		top: 0.75rem;
+		right: -0.75rem;
+		bottom: -0.75rem;
+		left: 0.75rem;
+		border: 1px solid rgb(201 163 71 / 0.58);
+		content: '';
+	}
+
+	@media (max-width: 639px) {
+		.home-hero h1 {
+			max-width: 10ch;
+		}
+
+		.photo-frame::after {
+			top: 0.5rem;
+			right: -0.5rem;
+			bottom: -0.5rem;
+			left: 0.5rem;
+		}
+	}
+}

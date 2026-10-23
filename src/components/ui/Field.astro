@@ -1,0 +1,42 @@
+---
+interface Props {
+	name: string;
+	label: string;
+	type?: 'text' | 'email' | 'tel' | 'textarea';
+	required?: boolean;
+	autocomplete?: string;
+	class?: string;
+}
+
+const { name, label, type = 'text', required, autocomplete, class: className } = Astro.props;
+const id = `field-${name}`;
+
+const control =
+	'block w-full rounded-none border border-field-border bg-surface px-[25px] text-base text-bark outline-none transition-colors placeholder:text-bark-muted focus:border-primary focus:ring-1 focus:ring-primary';
+---
+
+<div class:list={[className]}>
+	<label for={id} class="sr-only">{label}</label>
+	{
+		type === 'textarea' ? (
+			<textarea
+				id={id}
+				name={name}
+				placeholder={label}
+				required={required}
+				rows="1"
+				class:list={[control, 'min-h-[58px] resize-y py-[15px] leading-6']}
+			/>
+		) : (
+			<input
+				id={id}
+				name={name}
+				type={type}
+				placeholder={label}
+				required={required}
+				autocomplete={autocomplete}
+				class:list={[control, 'py-[19px] leading-snug']}
+			/>
+		)
+	}
+</div>

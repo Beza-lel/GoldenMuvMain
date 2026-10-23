@@ -1,0 +1,50 @@
+---
+import { dimensionNotes, dimensions } from '../../../data/frameworks';
+---
+
+<section class="frameworks-section frameworks-dimensions" id="four-dimensions" aria-labelledby="four-dimensions-title">
+	<div class="frameworks-container">
+		<div class="frameworks-section-intro">
+			<div class="frameworks-section-heading">
+				<h2 id="four-dimensions-title">Four Dimensions Model</h2>
+				<p class="frameworks-section-subtitle">The Architecture of Professional Capability</p>
+			</div>
+			<div class="frameworks-section-copy">
+				<p>
+					GLA programmes are built around four interconnected dimensions of professional development.
+					These dimensions represent progressive growth from personal effectiveness to institutional
+					influence.
+				</p>
+				<p>
+					All GLA offerings — courses, programmes, coaching — develop capability across one or more
+					dimensions, depending on audience level and development stage.
+				</p>
+			</div>
+		</div>
+
+		<ul class="frameworks-dimension-list" aria-label="Four Dimensions Model">
+			{
+				dimensions.map((dimension) => (
+					<li>
+						<h3>{dimension.title}</h3>
+						<p>{dimension.description}</p>
+					</li>
+				))
+			}
+		</ul>
+
+		<div class="frameworks-dimension-notes" aria-labelledby="dimensions-work-title">
+			<h3 id="dimensions-work-title">How Dimensions Work</h3>
+			<ol>
+				{
+					dimensionNotes.map((note, index) => (
+						<li>
+							<span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+							<p>{note}</p>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</div>
+</section>

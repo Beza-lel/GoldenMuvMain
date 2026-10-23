@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import advantage from '../../assets/images/advantage.jpg';
+import { advantageParagraphs } from '../../data/home';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-advantage" id="advantage" aria-labelledby="advantage-title">
+	<div class="container-page home-advantage-layout">
+		<div class="home-advantage-copy">
+			<div class="home-section-intro">
+				<span class="home-section-mark" aria-hidden="true"></span>
+				<Heading id="advantage-title" class="home-section-title">The GLA Advantage</Heading>
+			</div>
+			<Eyebrow>Institutional Impact. Credibility. Progression.</Eyebrow>
+			<div class="home-advantage-paragraphs">
+				<p class="home-advantage-lead">{advantageParagraphs[0]}</p>
+				<p>{advantageParagraphs[1]} {advantageParagraphs[2]}</p>
+			</div>
+		</div>
+		<figure class="home-advantage-image-wrap">
+			<Image
+				src={advantage}
+				alt="Three GLA alumni seated together"
+				widths={[640, 960, 1280]}
+				sizes="(min-width: 900px) 46vw, 100vw"
+				loading="lazy"
+				class="home-advantage-image"
+			/>
+		</figure>
+	</div>
+</section>

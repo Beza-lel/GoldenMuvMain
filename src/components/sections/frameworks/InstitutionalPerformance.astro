@@ -1,0 +1,41 @@
+---
+import { performancePillars } from '../../../data/frameworks';
+import FrameworkIcon from './FrameworkIcon.astro';
+---
+
+<section class="frameworks-section frameworks-institutional" id="institutional-performance" aria-labelledby="institutional-performance-title">
+	<div class="frameworks-container">
+		<div class="frameworks-section-intro">
+			<div class="frameworks-section-heading">
+				<h2 id="institutional-performance-title">Institutional Performance Framework</h2>
+				<p class="frameworks-section-subtitle">The Diagnostic Lens for Organizational Leadership</p>
+			</div>
+			<div class="frameworks-section-copy">
+				<p>
+					Leaders must understand organizational performance holistically. The Institutional
+					Performance Framework provides a diagnostic lens that helps leaders assess institutional
+					health, identify capability gaps and drive sustainable improvement.
+				</p>
+				<p>Six Pillars</p>
+			</div>
+		</div>
+
+		<ul class="frameworks-pillar-list" aria-label="Six Pillars">
+			{
+				performancePillars.map((pillar) => (
+					<li>
+						<div class="frameworks-list-item-heading">
+							<FrameworkIcon name={pillar.icon} />
+							<h3>{pillar.title}</h3>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+
+		<aside class="frameworks-leaders-use" aria-labelledby="leaders-use-title">
+			<h3 id="leaders-use-title">How Leaders Use This Framework</h3>
+			<p>For Self-Assessment, Organizational Leadership, Coaching, and Corporate Learning.</p>
+		</aside>
+	</div>
+</section>

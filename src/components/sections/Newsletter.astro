@@ -1,0 +1,23 @@
+---
+import Button from '../ui/Button.astro';
+import Field from '../ui/Field.astro';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-newsletter" id="newsletter" aria-labelledby="newsletter-title">
+	<div class="container-page home-newsletter-layout">
+		<div class="home-newsletter-copy">
+			<Heading id="newsletter-title" class="home-section-title">Join the Circle</Heading>
+			<p>
+				Subscribe to get exclusive business teardowns, growth playbooks, and advisory notes used by
+				industry leaders to drive real results.
+			</p>
+		</div>
+
+		<!-- TODO: point `action` at a real endpoint once subscriptions are wired up. -->
+		<form method="post" class="home-newsletter-form">
+			<Field name="newsletter-email" label="Email Address" type="email" autocomplete="email" required />
+			<Button type="submit" size="block">Subscribe</Button>
+		</form>
+	</div>
+</section>

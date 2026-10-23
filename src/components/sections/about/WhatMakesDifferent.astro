@@ -1,0 +1,40 @@
+---
+import { differentiators } from '../../../data/about';
+import Button from '../../ui/Button.astro';
+import Icon from '../../ui/Icon.astro';
+---
+
+<section class="about-section about-different" id="methodology" aria-labelledby="different-title">
+	<div class="about-container">
+		<div class="about-different-heading">
+			<h2 id="different-title" class="about-section-title">What Makes GLA Different</h2>
+		</div>
+
+		<div class="about-differentiators">
+			{
+				differentiators.map((item, index) => (
+					<article
+						id={item.id}
+						class:list={[
+							'about-differentiator',
+							index === 0 && 'about-differentiator-primary',
+						]}
+					>
+						<div class="about-differentiator-heading">
+							<Icon name={item.icon} size={28} class="about-icon" />
+							<h3>{item.title}</h3>
+						</div>
+						<div class="about-differentiator-body">
+							{item.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						{item.cta && (
+							<Button href={item.cta.href} variant="outline" class="about-framework-link">
+								{item.cta.label} <span aria-hidden="true">↗</span>
+							</Button>
+						)}
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

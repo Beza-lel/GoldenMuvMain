@@ -1,0 +1,26 @@
+---
+import { characteristics } from '../../../data/methodology';
+---
+
+	<section class="methodology-characteristics" id="characteristics" aria-labelledby="characteristics-title">
+	<div class="methodology-container">
+		<div class="methodology-characteristics-heading">
+			<h2 id="characteristics-title">Programme Characteristics</h2>
+			<p>All GLA programmes share these characteristics:</p>
+		</div>
+		<ul class="methodology-characteristics-list">
+			{
+				characteristics.map((text) => {
+					const [title, ...description] = text.split(' — ');
+					return (
+						<li>
+							<span class="methodology-characteristic-mark" aria-hidden="true"></span>
+							<h3>{title}</h3>
+							<p>{description.join(' — ')}</p>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</div>
+	</section>

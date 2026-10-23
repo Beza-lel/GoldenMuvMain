@@ -1,0 +1,33 @@
+---
+import { programmeVideos } from '../../../data/insights';
+---
+
+<section class="insights-section insights-videos" id="programme-films" aria-labelledby="programme-films-heading">
+	<div class="container-page">
+		<header class="insights-section-heading">
+			<p class="insights-eyebrow">03 · In practice</p>
+			<h2 id="programme-films-heading">From Past Programmes</h2>
+		</header>
+		{
+			programmeVideos.map((group) => (
+				<section class="insights-video-group" aria-labelledby={`video-group-${group.videos[0].videoId}`}>
+					<h3 id={`video-group-${group.videos[0].videoId}`}>{group.group}</h3>
+					<ul class="insights-video-grid">
+						{group.videos.map((video) => (
+							<li>
+								<a class="insights-video-card" href={video.href} target="_blank" rel="noreferrer" aria-label={`Watch ${video.title} on YouTube (opens in a new tab)`}>
+									<span class="insights-video-image-wrap">
+										<img src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`} alt="" loading="lazy" />
+										<span class="insights-video-play" aria-hidden="true">▶</span>
+									</span>
+									<span class="insights-video-title">{video.title}</span>
+									<span class="insights-video-link">Watch on YouTube <span aria-hidden="true">↗</span></span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
+</section>

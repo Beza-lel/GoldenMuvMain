@@ -1,0 +1,26 @@
+---
+import '../styles/about.css';
+import AboutHero from '../components/sections/about/AboutHero.astro';
+import Commitments from '../components/sections/about/Commitments.astro';
+import CoreBeliefs from '../components/sections/about/CoreBeliefs.astro';
+import GlaDifference from '../components/sections/about/GlaDifference.astro';
+import MissionVision from '../components/sections/about/MissionVision.astro';
+import Relationship from '../components/sections/about/Relationship.astro';
+import WhatMakesDifferent from '../components/sections/about/WhatMakesDifferent.astro';
+import WhyGlaExists from '../components/sections/about/WhyGlaExists.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="About | GoldenMuv Learning Academy"
+	description="Goldenmuv Learning Academy develops executives, senior managers and future consultants through structured, rigorous learning designed to build measurable professional impact."
+>
+	<AboutHero />
+	<WhyGlaExists />
+	<CoreBeliefs />
+	<MissionVision />
+	<Relationship />
+	<WhatMakesDifferent />
+	<Commitments />
+	<GlaDifference />
+</Layout>

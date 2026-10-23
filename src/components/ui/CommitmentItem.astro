@@ -1,0 +1,23 @@
+---
+import IconTile from './IconTile.astro';
+
+interface Props {
+	/** `card` is the white row, `outline` the transparent row with a larger label. */
+	variant?: 'card' | 'outline';
+}
+
+const { variant = 'card' } = Astro.props;
+const outline = variant === 'outline';
+---
+
+<li
+	class:list={[
+		'flex items-center gap-2.5 p-4',
+		outline
+			? 'rounded-2xl border border-line-soft bg-surface'
+			: 'rounded-lg border-2 border-line-soft bg-white',
+	]}
+>
+	<IconTile icon="task-square" tone={outline ? 'faint' : 'neutral'} />
+	<span class:list={['text-bark', outline ? 'text-xl leading-[1.2]' : 'leading-[1.3]']}><slot /></span>
+</li>

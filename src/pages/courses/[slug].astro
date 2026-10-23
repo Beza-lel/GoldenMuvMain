@@ -1,0 +1,20 @@
+---
+import CourseDetail from '../../components/sections/courses/CourseDetail.astro';
+import { courses, type Course } from '../../data/courses';
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/course-detail.css';
+
+export function getStaticPaths() {
+	return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+
+interface Props {
+	course: Course;
+}
+
+const { course } = Astro.props;
+---
+
+<Layout title={`${course.title} | GoldenMuv Learning Academy`} description={course.detail.tagline}>
+	<CourseDetail course={course} />
+</Layout>

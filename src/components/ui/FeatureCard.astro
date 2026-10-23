@@ -1,0 +1,17 @@
+---
+import type { IconName } from '../../lib/icons';
+import Card from './Card.astro';
+import IconTile from './IconTile.astro';
+
+interface Props {
+	icon: IconName;
+	title: string;
+}
+
+const { icon, title } = Astro.props;
+---
+
+<Card tone="glass" class="flex min-h-[168px] flex-col items-start gap-[30px] p-6">
+	<IconTile icon={icon} />
+	<p class="max-w-[15em] text-h3 leading-tight font-semibold text-ink uppercase">{title}</p>
+</Card>

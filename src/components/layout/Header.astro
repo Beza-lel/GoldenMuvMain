@@ -1,0 +1,181 @@
+---
+import { navLinks, type NavLink } from '../../data/site';
+import Button from '../ui/Button.astro';
+import Logo from './Logo.astro';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+/** A link is current only when it points at this page without a hash. */
+const isCurrent = (href?: string) => !!href && !href.includes('#') && href === current;
+const isSection = (link: NavLink) =>
+	(link.children ?? []).some((child) => isCurrent(child.href)) ||
+	(!!link.href && !link.href.includes('#') && link.href !== '/' && current.startsWith(link.href));
+
+const linkBase = 'flex items-center gap-2 border-b py-1.5 text-label tracking-label text-bark transition-colors';
+---
+
+<header class="site-header bg-surface">
+	<div class="mx-auto flex max-w-[1513px] items-center justify-between px-6 py-6 md:px-16 md:py-8">
+		<a href="/" aria-label="GoldenMuv Leadership Academy home" class="shrink-0">
+			<Logo loading="eager" class="w-[129px]" />
+		</a>
+
+		<nav aria-label="Primary" class="hidden lg:block">
+			<ul class="flex items-center gap-6">
+				{
+					navLinks.map((link) => {
+						const active = isCurrent(link.href) || isSection(link);
+						return (
+							<li class="group relative">
+								{link.href ? (
+									<a
+										href={link.href}
+										aria-current={active ? 'page' : undefined}
+										class:list={[
+											linkBase,
+											'hover:text-primary',
+											active ? 'border-bark font-bold' : 'border-transparent font-normal',
+										]}
+									>
+										{link.label}
+										{link.children && (
+											<svg
+												aria-hidden="true"
+												width="8"
+												height="5"
+												viewBox="0 0 8 5"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.2"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												class="transition-transform duration-200 group-focus-within:rotate-180 group-hover:rotate-180"
+											>
+												<path d="M1 1l3 3 3-3" />
+											</svg>
+										)}
+									</a>
+								) : (
+									<span
+										aria-disabled="true"
+										title="Coming soon"
+										class:list={[linkBase, 'cursor-not-allowed border-transparent font-normal opacity-50']}
+									>
+										{link.label}
+									</span>
+								)}
+								{link.children && (
+									<div class="pointer-events-none absolute top-full left-0 z-50 pt-2 opacity-0 transition-opacity duration-150 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
+						<ul class="min-w-[200px] border border-line-soft bg-surface py-3 shadow-lg">
+											{link.children.map((child) => (
+												<li>
+													<a
+														href={child.href}
+														aria-current={isCurrent(child.href) ? 'page' : undefined}
+														class:list={[
+															'flex px-6 py-3 text-label font-semibold tracking-label whitespace-nowrap transition-colors hover:text-primary',
+															isCurrent(child.href) ? 'text-primary-hover' : 'text-bark',
+														]}
+													>
+														{child.label}
+													</a>
+												</li>
+											))}
+										</ul>
+									</div>
+								)}
+							</li>
+						);
+					})
+				}
+			</ul>
+		</nav>
+
+		<div class="hidden lg:block">
+			<Button href="/#contact" class="font-semibold!">Schedule Consultation</Button>
+		</div>
+
+		<button
+			type="button"
+			data-menu-toggle
+			aria-expanded="false"
+			aria-controls="mobile-menu"
+			aria-label="Open navigation menu"
+			class="-mr-2 inline-flex size-10 cursor-pointer items-center justify-center text-bark lg:hidden"
+		>
+			<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+				<path data-icon-open d="M4 7h16M4 12h16M4 17h16"></path>
+				<path data-icon-close class="hidden" d="M6 6l12 12M18 6L6 18"></path>
+			</svg>
+		</button>
+	</div>
+
+	<div id="mobile-menu" hidden class="border-t border-line px-6 pb-6 lg:hidden">
+		<ul class="flex flex-col py-2">
+			{
+				navLinks.map((link) => (
+					<li>
+						{link.href ? (
+							<a
+								href={link.href}
+								aria-current={isCurrent(link.href) || isSection(link) ? 'page' : undefined}
+								class="block py-3 text-sm tracking-label text-bark aria-[current=page]:font-bold"
+							>
+								{link.label}
+							</a>
+						) : (
+							<span aria-disabled="true" class="block cursor-not-allowed py-3 text-sm tracking-label text-bark opacity-50">
+								{link.label} <span class="text-label">(coming soon)</span>
+							</span>
+						)}
+						{link.children && (
+							<ul class="mb-1 ml-4 flex flex-col border-l border-line pl-4">
+								{link.children.map((child) => (
+									<li>
+										<a
+											href={child.href}
+											aria-current={isCurrent(child.href) ? 'page' : undefined}
+											class="block py-2 text-sm tracking-label text-bark/80 aria-[current=page]:font-bold aria-[current=page]:text-bark"
+										>
+											{child.label}
+										</a>
+									</li>
+								))}
+							</ul>
+						)}
+					</li>
+				))
+			}
+		</ul>
+		<Button href="/#contact" class="w-full">Schedule Consultation</Button>
+	</div>
+</header>
+
+<script>
+	const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const menu = document.getElementById('mobile-menu');
+
+	if (toggle && menu) {
+		const setOpen = (open: boolean) => {
+			toggle.setAttribute('aria-expanded', String(open));
+			toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+			menu.toggleAttribute('hidden', !open);
+			toggle.querySelector('[data-icon-open]')?.classList.toggle('hidden', open);
+			toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
+		};
+
+		toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
+		document.addEventListener('keydown', (event) => {
+			if (event.key === 'Escape' && !menu.hasAttribute('hidden')) {
+				setOpen(false);
+				toggle.focus();
+			}
+		});
+		menu.addEventListener('click', (event) => {
+			if ((event.target as HTMLElement).closest('a')) setOpen(false);
+		});
+		window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+			if (event.matches) setOpen(false);
+		});
+	}
+</script>

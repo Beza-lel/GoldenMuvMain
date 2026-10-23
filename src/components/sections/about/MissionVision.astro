@@ -1,0 +1,45 @@
+---
+import mission from '../../../assets/images/about/mission.jpg';
+import vision1 from '../../../assets/images/about/vision-1.jpg';
+import vision2 from '../../../assets/images/about/vision-2.jpg';
+import Photo from '../../ui/Photo.astro';
+---
+
+<section class="about-mandate" id="mission" aria-label="Mission and vision">
+	<div class="about-container about-mandate-layout">
+		<div class="about-mandate-copy">
+			<article class="about-mandate-statement">
+				<p class="about-mandate-label">Mission</p>
+				<h2>To develop capable leaders and highly skilled consultants who create lasting professional impact.</h2>
+			</article>
+			<article class="about-mandate-statement">
+				<p class="about-mandate-label">Vision</p>
+				<p class="about-mandate-vision">
+					To become a leading leadership and consulting capability academy in Nigeria and a recognized
+					West African centre for executive and advisory excellence.
+				</p>
+			</article>
+		</div>
+
+		<div class="about-mandate-gallery" aria-label="GLA learning in practice">
+			<Photo
+				src={mission}
+				alt="A GLA facilitator guiding a participant working on a laptop"
+				sizes="(min-width: 960px) 38vw, 100vw"
+				class="about-image about-mandate-photo about-mandate-photo-main"
+			/>
+			<Photo
+				src={vision1}
+				alt="Participants seated in a GLA classroom session"
+				sizes="(min-width: 960px) 22vw, 50vw"
+				class="about-image about-mandate-photo"
+			/>
+			<Photo
+				src={vision2}
+				alt="A facilitator presenting beside a GoldenMuv banner"
+				sizes="(min-width: 960px) 22vw, 50vw"
+				class="about-image about-mandate-photo"
+			/>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,42 @@
+---
+import { progression } from '../../../data/frameworks';
+
+const dimensionCoverage = [
+	[1, 2],
+	[2, 3],
+	[1, 2, 3, 4],
+	[1, 2, 3],
+	[1, 2, 3, 4],
+];
+---
+
+<section class="frameworks-progression" id="progression" aria-labelledby="progression-title">
+	<div class="frameworks-progression-heading">
+		<h3 id="progression-title">Progression Across GLA Offerings</h3>
+	</div>
+
+	<ol class="frameworks-progression-list" aria-label="Progression Across GLA Offerings">
+		{
+			progression.map((step, index) => (
+				<li>
+					<p>{step}</p>
+					<div class="frameworks-progression-dimensions" aria-hidden="true">
+						{
+							[1, 2, 3, 4].map((dimension) => (
+								<span
+									class:list={[
+										'frameworks-progression-dimension',
+										dimensionCoverage[index].includes(dimension) && 'is-active',
+										index === 2 && dimension === 4 && 'is-emphasis',
+									]}
+								>
+									{String(dimension).padStart(2, '0')}
+								</span>
+							))
+						}
+					</div>
+				</li>
+			))
+		}
+	</ol>
+</section>

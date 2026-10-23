@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import afdin from '../../assets/images/logos/afdin.png';
+import bezalel from '../../assets/images/logos/bezalel.png';
+import ferma from '../../assets/images/logos/ferma.png';
+import fudma from '../../assets/images/logos/fudma.png';
+import illmi from '../../assets/images/logos/illmi.png';
+import iphex from '../../assets/images/logos/iphex-global.png';
+import kindred from '../../assets/images/logos/kindred.png';
+import mangal from '../../assets/images/logos/mangal.png';
+import nasida from '../../assets/images/logos/nasida.png';
+import norrenberger from '../../assets/images/logos/norrenberger.png';
+import ranoAir from '../../assets/images/logos/rano-air.png';
+import shamies from '../../assets/images/logos/shamies.png';
+import tastia from '../../assets/images/logos/tastia.png';
+import transkredit from '../../assets/images/logos/transkredit.png';
+import Eyebrow from '../ui/Eyebrow.astro';
+import Heading from '../ui/Heading.astro';
+
+// Heights follow the Figma frame; widths come from each logo's aspect ratio.
+const partners = [
+	{ name: 'FERMA', src: ferma, height: 80 },
+	{ name: 'Shamies', src: shamies, height: 85 },
+	{ name: 'Rano Air Limited', src: ranoAir, height: 71 },
+	{ name: 'AFDIN', src: afdin, height: 66 },
+	{ name: 'Federal University Dutsin-Ma', src: fudma, height: 70 },
+	{ name: 'Transkredit', src: transkredit, height: 66 },
+	{ name: 'Tastia', src: tastia, height: 74 },
+	{ name: 'Mangal', src: mangal, height: 104 },
+	{ name: 'Iphex Global', src: iphex, height: 88 },
+	{ name: 'Kindred Travels & Tours', src: kindred, height: 64 },
+	{ name: 'Bezalel', src: bezalel, height: 88 },
+	{ name: 'Nasarawa Investment and Development Agency', src: nasida, height: 65 },
+	{ name: 'Norrenberger', src: norrenberger, height: 62 },
+	{ name: 'illmi Children’s Foundation', src: illmi, height: 81 },
+];
+---
+
+<section id="proof" class="home-proof overflow-hidden">
+	<div class="container-page">
+		<div class="home-proof-heading">
+			<Eyebrow>Institutional Proof</Eyebrow>
+			<Heading class="home-section-title">Professionals from these institutions develop with GLA</Heading>
+		</div>
+	</div>
+
+	<div class="home-proof-rail">
+		<div
+			class="home-proof-track flex w-max animate-marquee motion-reduce:animate-none"
+			style="mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)"
+		>
+			{
+				[false, true].map((duplicate) => (
+					<ul
+						class="home-proof-logos flex shrink-0 items-center"
+						aria-hidden={duplicate ? 'true' : undefined}
+					>
+						{partners.map((partner) => (
+							<li class="shrink-0">
+								<Image
+									src={partner.src}
+									alt={duplicate ? '' : partner.name}
+									height={partner.height * 2}
+									densities={[1]}
+									loading="lazy"
+									style={`height: ${partner.height}px; width: auto;`}
+								/>
+							</li>
+						))}
+					</ul>
+				))
+			}
+		</div>
+	</div>
+</section>

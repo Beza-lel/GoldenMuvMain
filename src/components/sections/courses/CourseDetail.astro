@@ -1,0 +1,184 @@
+---
+import { Image } from 'astro:assets';
+import { courses, type Course } from '../../../data/courses';
+
+interface Props {
+	course: Course;
+}
+
+const { course } = Astro.props;
+const { detail } = course;
+const courseIndex = courses.findIndex((item) => item.slug === course.slug);
+const previousCourse = courses[(courseIndex + courses.length - 1) % courses.length];
+const nextCourse = courses[(courseIndex + 1) % courses.length];
+---
+
+<section
+	class:list={['course-detail-hero', `course-detail-hero--${detail.theme}`]}
+	data-course-theme={detail.theme}
+	aria-labelledby="course-title"
+>
+	<div class="container-page">
+		<nav class="course-detail-breadcrumb" aria-label="Breadcrumb">
+			<a href="/courses"><span aria-hidden="true">←</span> All courses</a>
+			<span aria-hidden="true">/</span>
+			<span>{course.title}</span>
+		</nav>
+
+		<div class="course-detail-hero-grid">
+			<div class="course-detail-hero-copy">
+				<p class="course-detail-eyebrow">Professional course</p>
+				<h1 id="course-title">
+					{course.slug === 'executive-communication-and-presentation' ? (
+						<>
+							Executive Communication <span class="course-detail-title-nowrap">&amp; Presentation</span>
+						</>
+					) : (
+						course.title
+					)}
+				</h1>
+				<p class="course-detail-tagline">{detail.tagline}</p>
+
+				<dl class="course-detail-meta" aria-label="Course format">
+					<div>
+						<dt>Duration</dt>
+						<dd>{course.duration}</dd>
+					</div>
+					<div>
+						<dt>Delivery</dt>
+						<dd>{course.delivery}</dd>
+					</div>
+					<div>
+						<dt>Scheduling</dt>
+						<dd>{course.scheduling}</dd>
+					</div>
+				</dl>
+
+				<a class="course-detail-button" href="/#contact">
+					Schedule a Consultation <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+
+			<div class="course-detail-hero-image" aria-hidden="true">
+				<Image
+					src={course.image}
+					alt=""
+					widths={[480, 800, 1200]}
+					sizes="(min-width: 1024px) 48vw, 100vw"
+					loading="eager"
+					fetchpriority="high"
+					style={course.detailImagePosition ? `object-position:${course.detailImagePosition}` : undefined}
+				/>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class:list={['course-detail-section course-detail-why', `course-detail-why--${detail.theme}`]} aria-labelledby="course-why-title">
+	<div class="container-page course-detail-why-grid">
+		<header class="course-detail-section-heading">
+			<span class="course-detail-rule" aria-hidden="true"></span>
+			<h2 id="course-why-title">Why This Course</h2>
+		</header>
+		<div class="course-detail-prose">
+			{detail.why.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+	</div>
+</section>
+
+<section class:list={['course-detail-section course-detail-develop', `course-detail-develop--${detail.theme}`]} aria-labelledby="course-develop-title">
+	<div class="container-page">
+		<div class="course-detail-develop-heading">
+			<p class="course-detail-eyebrow">Capability focus</p>
+			<h2 id="course-develop-title">What You Will Develop</h2>
+		</div>
+		<ul class="course-detail-develop-list">
+			{detail.develop.map((item) => (
+				<li>
+					<span class="course-detail-point" aria-hidden="true"></span>
+					<span>{item}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<section class:list={['course-detail-section course-detail-outcomes', `course-detail-outcomes--${detail.theme}`]} aria-labelledby="course-outcomes-title">
+	<div class="container-page">
+		<div class="course-detail-outcomes-heading">
+			<div>
+				<span class="course-detail-rule" aria-hidden="true"></span>
+				<h2 id="course-outcomes-title">Learning Outcomes</h2>
+			</div>
+			<p>{detail.outcomesIntro}</p>
+		</div>
+		<ol class="course-detail-outcome-list">
+			{detail.outcomes.map((outcome, index) => (
+				<li>
+					<span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+					<p>{outcome}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<section class:list={['course-detail-section course-detail-audience', `course-detail-audience--${detail.theme}`]} aria-labelledby="course-audience-title">
+	<div class="container-page course-detail-audience-layout">
+		<header class="course-detail-section-heading">
+			<span class="course-detail-rule" aria-hidden="true"></span>
+			<h2 id="course-audience-title">Who it is for</h2>
+		</header>
+		<ul class="course-detail-audience-list">
+			{detail.audience.map((person) => (
+				<li>
+					<span class="course-detail-point" aria-hidden="true"></span>
+					<span>{person}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<section class:list={['course-detail-section course-detail-approach', `course-detail-approach--${detail.theme}`]} aria-labelledby="course-approach-title">
+	<div class="container-page">
+		<div class="course-detail-approach-heading">
+			<span class="course-detail-rule" aria-hidden="true"></span>
+			<h2 id="course-approach-title">How the Course Works</h2>
+		</div>
+		<ul class="course-detail-approach-list">
+			{detail.approach.map((item) => (
+				<li>
+					<span class="course-detail-approach-mark" aria-hidden="true"></span>
+					<span>{item}</span>
+				</li>
+			))}
+		</ul>
+	</div>
+</section>
+
+<section class:list={['course-detail-cta', `course-detail-cta--${detail.theme}`]} aria-labelledby="course-cta-title">
+	<div class="container-page">
+		<div class="course-detail-cta-main">
+			<div>
+				<p class="course-detail-eyebrow">Next step</p>
+				<h2 id="course-cta-title">{detail.ctaSupportingCopy}</h2>
+			</div>
+			<a class="course-detail-button course-detail-button--light" href="/#contact">
+				Schedule a Consultation <span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
+		<nav class="course-detail-course-nav" aria-label="Explore other courses">
+			<a href={`/courses/${previousCourse.slug}`}>
+				<span>Previous course</span>
+				<strong>{previousCourse.title}</strong>
+			</a>
+			<a class="course-detail-all-courses" href="/courses">Back to all courses</a>
+			<a class="course-detail-next" href={`/courses/${nextCourse.slug}`}>
+				<span>Next course</span>
+				<strong>{nextCourse.title}</strong>
+			</a>
+		</nav>
+	</div>
+</section>

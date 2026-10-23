@@ -1,0 +1,23 @@
+---
+import { faqs } from '../../data/home';
+import FaqItem from '../ui/FaqItem.astro';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-faqs" id="faqs" aria-labelledby="faqs-title">
+	<div class="container-page">
+		<div class="home-faq-heading">
+			<span class="home-section-mark" aria-hidden="true"></span>
+			<Heading id="faqs-title" class="home-section-title">FAQ’s</Heading>
+		</div>
+
+		<div class="home-faq-list">
+			{faqs.map((faq) => <FaqItem {...faq} />)}
+		</div>
+
+		<p class="home-faq-cta">
+			Still have questions?
+			<a href="#contact">Schedule a 30-minute consultation</a>
+		</p>
+	</div>
+</section>

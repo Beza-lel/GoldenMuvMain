@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/images/hero.jpg';
+import Button from '../ui/Button.astro';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-hero" aria-labelledby="home-title">
+	<div class="home-hero-copy">
+		<div class="home-hero-rule" aria-hidden="true"></div>
+		<Heading as="h1" id="home-title" class="home-hero-title">
+			<span>Lead with Authority.</span>
+			<span>Advice with Credibility</span>
+		</Heading>
+		<div class="home-hero-body">
+			<p>
+				Goldenmuv Leadership Academy prepares executives, senior managers and future consultants
+				to shape the institutions they serve; through structured, applied learning built on GLA's
+				own frameworks. Whether you're preparing for greater responsibility, deepening your
+				leadership, or moving into advisory work, there's a pathway built for where you're headed.
+			</p>
+		</div>
+		<div class="home-hero-actions">
+			<Button href="#assessment" size="lg">Start Assessment</Button>
+			<Button href="/programmes" size="lg" variant="outline-light">Explore Programmes</Button>
+		</div>
+	</div>
+	<div class="home-hero-image" aria-hidden="true">
+		<Image
+			src={heroImage}
+			alt=""
+			widths={[768, 1280, 1920]}
+			sizes="100vw"
+			loading="eager"
+			fetchpriority="high"
+			class="home-hero-photo"
+		/>
+	</div>
+</section>

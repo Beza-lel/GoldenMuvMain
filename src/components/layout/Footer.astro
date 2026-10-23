@@ -1,0 +1,48 @@
+---
+import { footerColumns } from '../../data/site';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-footer font-ui text-white">
+	<div class="mx-auto max-w-[1513px] px-6 py-12 md:px-16 md:py-16 xl:px-24">
+		<div class="grid gap-12 lg:grid-cols-[328px_1fr] lg:gap-20">
+			<a href="/" aria-label="GoldenMuv Leadership Academy home" class="w-fit">
+				<Logo tone="light" class="w-[245px]" />
+			</a>
+
+			<div class="grid gap-10 sm:grid-cols-3 lg:gap-16">
+				{
+					footerColumns.map((column) => (
+						<nav aria-label={column.title}>
+							<h2 class="text-label font-bold tracking-label">{column.title}</h2>
+							<ul class="mt-[15px] flex flex-col gap-[7px]">
+								{column.links.map((link) => (
+									<li>
+										{link.href ? (
+											<a
+												href={link.href}
+												class="text-base leading-[25.6px] text-white/80 transition-colors hover:text-white"
+											>
+												{link.label}
+											</a>
+										) : (
+											<span aria-disabled="true" title="Coming soon" class="cursor-not-allowed text-base leading-[25.6px] text-white/40">
+												{link.label}
+											</span>
+										)}
+									</li>
+								))}
+							</ul>
+						</nav>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="mt-12 border-t border-white/20 pt-8 text-center text-base leading-[25.6px] text-white/70">
+			<p>© {year} GoldenMuv Learning Academy. All rights reserved.</p>
+		</div>
+	</div>
+</footer>

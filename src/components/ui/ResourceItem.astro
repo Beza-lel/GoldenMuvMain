@@ -1,0 +1,26 @@
+---
+import type { IconName } from '../../lib/icons';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	icon: IconName;
+	title: string;
+	description: string;
+	cta: { label: string; href: string; variant?: 'solid' | 'outline' };
+}
+
+const { icon, title, description, cta } = Astro.props;
+---
+
+<article class="flex flex-col items-start gap-[7px]">
+	<Icon name={icon} size={32} />
+	<div class="flex flex-col items-start gap-4">
+		<div class="flex flex-col gap-1.5">
+			<Heading as="h3" class="max-w-[15em] text-balance">{title}</Heading>
+			<p class="max-w-[22em] leading-tight text-ink-muted">{description}</p>
+		</div>
+		<Button href={cta.href} variant={cta.variant ?? 'outline'}>{cta.label}</Button>
+	</div>
+</article>

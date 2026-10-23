@@ -1,0 +1,18 @@
+---
+import { stats } from '../../data/home';
+---
+
+<section class="home-impact" aria-label="Impact in numbers">
+	<ul class="home-impact-list">
+		{
+			stats.map((stat) => (
+				<li class="home-impact-item">
+					<p class="home-impact-value">{stat.value}</p>
+					<p class="home-impact-label">
+						{stat.label.map((line) => <span class="home-impact-label-line">{line}</span>)}
+					</p>
+				</li>
+			))
+		}
+	</ul>
+</section>

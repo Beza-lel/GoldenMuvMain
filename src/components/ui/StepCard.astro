@@ -1,0 +1,17 @@
+---
+import Heading from './Heading.astro';
+
+interface Props {
+	number: string;
+	title: string;
+	description: string;
+}
+
+const { number, title, description } = Astro.props;
+---
+
+<article class="flex flex-col gap-[11px] rounded-lg border border-card-border-strong bg-white p-[33px]">
+	<p class="leading-[2.6] text-primary-hover">{number}</p>
+	<Heading as="h3" look="title" class="pt-1 text-gold-deep">{title}</Heading>
+	<p class="leading-[1.6] text-bark">{description}</p>
+</article>

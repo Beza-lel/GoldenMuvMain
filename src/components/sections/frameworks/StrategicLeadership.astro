@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import architecture from '../../../assets/images/frameworks/architecture-full.png';
+import { distinctions } from '../../../data/frameworks';
+import ProgressionFlow from './ProgressionFlow.astro';
+---
+
+<section class="frameworks-section frameworks-architecture" id="strategic-leadership" aria-labelledby="strategic-leadership-title">
+	<div class="frameworks-container">
+		<div class="frameworks-architecture-overview">
+			<div class="frameworks-section-heading">
+				<h2 id="strategic-leadership-title">Strategic Leadership Architecture</h2>
+				<p class="frameworks-section-subtitle">The Progression Model for Executive Development</p>
+				<div class="frameworks-section-copy">
+					<p>
+						The Strategic Leadership Architecture maps professional progression across GLA’s executive
+						offerings, showing how professionals move from manager-level to institutional leadership.
+					</p>
+					<p>
+						This framework addresses a critical gap: many high-performing managers reach director level
+						without structured preparation for strategic responsibility. The Strategic Leadership
+						Architecture creates a deliberate progression pathway.
+					</p>
+				</div>
+			</div>
+			<figure class="frameworks-architecture-figure">
+				<Image
+					src={architecture}
+					alt="Two executives in dark suits talking across a meeting table"
+					widths={[640, 960, 1280]}
+					sizes="(min-width: 1024px) 44vw, 100vw"
+					class="frameworks-architecture-image"
+				/>
+			</figure>
+		</div>
+
+		<ProgressionFlow />
+
+		<div class="frameworks-distinctions" aria-labelledby="frameworks-distinctions-title">
+			<div class="frameworks-subsection-heading">
+				<h3 id="frameworks-distinctions-title">Key Distinctions</h3>
+			</div>
+			<dl>
+				{
+					distinctions.map((item) => (
+						<div>
+							<dt>{item.title}</dt>
+							<dd>{item.description}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</div>
+</section>

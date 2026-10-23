@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import learning from '../assets/images/methodology/learning.jpg';
+import AcrossOfferings from '../components/sections/methodology/AcrossOfferings.astro';
+import HowWeTeach from '../components/sections/methodology/HowWeTeach.astro';
+import LearningPrinciple from '../components/sections/methodology/LearningPrinciple.astro';
+import ProgrammeCharacteristics from '../components/sections/methodology/ProgrammeCharacteristics.astro';
+import Layout from '../layouts/Layout.astro';
+import '../styles/methodology.css';
+---
+
+<Layout
+	title="Our Methodology | GoldenMuv Learning Academy"
+	description="How GLA creates learning that translates into institutional impact."
+>
+	<section class="methodology-hero" aria-labelledby="methodology-title">
+		<div class="methodology-container">
+			<div class="methodology-hero-layout">
+				<div class="methodology-hero-copy">
+					<p class="methodology-eyebrow">The Architecture of Professional Capability</p>
+					<h1 id="methodology-title" class="methodology-hero-title">
+						Our <span>Methodology</span>
+					</h1>
+					<p class="methodology-hero-deck">
+						How GLA creates learning that translates into institutional impact.
+					</p>
+					<a class="methodology-hero-link" href="#learning-principle">
+						Explore the learning principle <span aria-hidden="true">↓</span>
+					</a>
+				</div>
+				<figure class="methodology-hero-figure">
+					<Image
+						src={learning}
+						alt="A GLA participant in a brown suit speaking during a session"
+						widths={[640, 960, 1280]}
+						sizes="(min-width: 1024px) 48vw, 100vw"
+						loading="eager"
+						fetchpriority="high"
+						class="methodology-hero-photo"
+					/>
+					<span class="methodology-hero-accent" aria-hidden="true"></span>
+				</figure>
+			</div>
+			<nav class="methodology-jump-links" aria-label="Explore the methodology">
+				<a href="#learning-principle">The Learning Principle <span aria-hidden="true">↘</span></a>
+				<a href="#how-we-teach">How We Teach <span aria-hidden="true">↘</span></a>
+				<a href="#across-offerings">Across Offerings <span aria-hidden="true">↘</span></a>
+				<a href="#characteristics">Programme Characteristics <span aria-hidden="true">↘</span></a>
+			</nav>
+		</div>
+	</section>
+	<LearningPrinciple />
+	<HowWeTeach />
+	<AcrossOfferings />
+	<ProgrammeCharacteristics />
+</Layout>

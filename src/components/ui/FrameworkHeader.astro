@@ -1,0 +1,23 @@
+---
+import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+
+interface Props {
+	label: string;
+	title: string;
+	subtitle: string;
+}
+
+const { label, title, subtitle } = Astro.props;
+---
+
+<div class="flex flex-col gap-8">
+	<div class="flex flex-col gap-4">
+		<Eyebrow tone="bronze">{label}</Eyebrow>
+		<Heading look="feature" class="text-black">{title}</Heading>
+		<p class="leading-[1.6] text-bark">{subtitle}</p>
+	</div>
+	<div class="flex flex-col gap-4 leading-[1.6] text-bark">
+		<slot />
+	</div>
+</div>

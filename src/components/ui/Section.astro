@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Background = 'surface' | 'soft' | 'light' | 'sunken' | 'footer';
+type Spacing = 'none' | 'sm' | 'md' | 'lg';
+
+interface Props extends Omit<HTMLAttributes<'section'>, 'class'> {
+	background?: Background;
+	/** Vertical padding: sm = 76px, md = 97px, lg = 100px at desktop. */
+	spacing?: Spacing;
+	class?: string;
+}
+
+const { background = 'surface', spacing = 'md', class: className, ...rest } = Astro.props;
+
+const backgrounds: Record<Background, string> = {
+	surface: 'bg-surface',
+	soft: 'bg-surface-soft',
+	light: 'bg-surface-light',
+	sunken: 'bg-surface-sunken',
+	footer: 'bg-footer',
+};
+
+const spacings: Record<Spacing, string> = {
+	none: '',
+	sm: 'py-14 md:py-[76px]',
+	md: 'py-16 md:py-[97px]',
+	lg: 'py-16 md:py-[100px]',
+};
+---
+
+<section class:list={[backgrounds[background], spacings[spacing], className]} {...rest}>
+	<div class="container-page">
+		<slot />
+	</div>
+</section>

@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Tone = 'light' | 'dark' | 'glass';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'class'> {
+	tone?: Tone;
+	class?: string;
+}
+
+const { tone = 'light', class: className, ...rest } = Astro.props;
+
+const tones: Record<Tone, string> = {
+	light: 'bg-white',
+	dark: 'bg-ink text-white',
+	glass: 'border border-card-border bg-white/21',
+};
+---
+
+<div class:list={['border border-card-border rounded-none', tones[tone], className]} {...rest}>
+	<slot />
+</div>

@@ -1,0 +1,700 @@
+/* Page-specific art direction for the learning methodology. */
+.methodology-container {
+	width: min(1320px, calc(100% - 3rem));
+	margin-inline: auto;
+}
+
+.methodology-hero {
+	padding-top: clamp(3.5rem, 6.2vw, 6.2rem);
+	background: var(--color-surface-light);
+}
+
+.methodology-hero-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.02fr) minmax(19rem, 0.98fr);
+	align-items: center;
+	gap: clamp(2.5rem, 6vw, 6.5rem);
+}
+
+.methodology-hero-copy {
+	padding-block: 1rem 2rem;
+}
+
+.methodology-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: var(--color-gold-deep);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.methodology-eyebrow::before {
+	width: 2rem;
+	height: 1px;
+	flex: 0 0 auto;
+	background: var(--color-gold);
+	content: '';
+}
+
+.methodology-hero-title {
+	max-width: 10ch;
+	margin-top: 1.3rem;
+	color: var(--color-heading);
+	font-size: clamp(4rem, 7.1vw, 6.9rem);
+	font-weight: 600;
+	letter-spacing: -0.07em;
+	line-height: 0.92;
+}
+
+.methodology-hero-title span {
+	display: block;
+	color: var(--color-primary-hover);
+}
+
+.methodology-hero-deck {
+	max-width: 35rem;
+	margin-top: 1.8rem;
+	color: var(--color-bark);
+	font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+	line-height: 1.55;
+}
+
+.methodology-hero-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	margin-top: 2rem;
+	border-bottom: 1px solid var(--color-primary);
+	padding-bottom: 0.55rem;
+	color: var(--color-primary-hover);
+	font-size: 0.86rem;
+	font-weight: 650;
+	letter-spacing: 0.035em;
+	transition: gap 180ms ease, color 180ms ease;
+}
+
+.methodology-hero-link:hover {
+	gap: 1rem;
+	color: var(--color-gold-deep);
+}
+
+.methodology-hero-link span {
+	color: var(--color-gold-deep);
+	font-size: 1.1rem;
+}
+
+.methodology-hero-figure {
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	background: var(--color-surface-sunken);
+}
+
+.methodology-hero-figure::before {
+	position: absolute;
+	z-index: 1;
+	right: -0.8rem;
+	bottom: -0.8rem;
+	width: 42%;
+	height: 38%;
+	border-right: 1px solid var(--color-gold);
+	border-bottom: 1px solid var(--color-gold);
+	content: '';
+	pointer-events: none;
+}
+
+.methodology-hero-photo {
+	display: block;
+	width: 100%;
+	height: clamp(27rem, 46vw, 37rem);
+	object-fit: cover;
+	object-position: 59% center;
+}
+
+.methodology-hero-accent {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 1rem;
+	height: 5.5rem;
+	background: var(--color-gold);
+}
+
+.methodology-jump-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 clamp(1.2rem, 3.3vw, 3.4rem);
+	margin-top: clamp(3rem, 5vw, 4.5rem);
+	border-top: 1px solid var(--color-line);
+}
+
+.methodology-jump-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	border-top: 2px solid transparent;
+	margin-top: -1px;
+	padding-block: 1rem 1.15rem;
+	color: var(--color-bark);
+	font-size: 0.82rem;
+	font-weight: 600;
+	transition: color 160ms ease, border-color 160ms ease;
+}
+
+.methodology-jump-links a:hover {
+	border-color: var(--color-gold);
+	color: var(--color-primary-hover);
+}
+
+.methodology-jump-links a span {
+	color: var(--color-gold-deep);
+}
+
+.methodology-principle {
+	padding-block: clamp(4.5rem, 7vw, 6.8rem);
+	background: var(--color-bark);
+	color: #fff;
+}
+
+.methodology-principle-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	align-items: start;
+	gap: clamp(3rem, 8vw, 8rem);
+}
+
+.methodology-eyebrow-light {
+	color: var(--color-gold);
+}
+
+.methodology-principle-heading h2 {
+	max-width: 13ch;
+	margin-top: 1.25rem;
+	color: #fff;
+	font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+	font-weight: 500;
+	letter-spacing: -0.055em;
+	line-height: 1.04;
+}
+
+.methodology-principle-copy {
+	max-width: 57rem;
+	color: rgb(255 255 255 / 0.83);
+	font-size: clamp(1rem, 1.2vw, 1.1rem);
+	line-height: 1.75;
+}
+
+.methodology-principle-copy > p + p {
+	margin-top: 1rem;
+}
+
+.methodology-principle-points {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin-top: 2rem;
+	border-top: 1px solid rgb(255 255 255 / 0.28);
+}
+
+.methodology-principle-points li {
+	position: relative;
+	padding: 1.2rem 1rem 0 0;
+	color: #fff;
+	font-size: 0.94rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+
+.methodology-principle-points li + li {
+	border-left: 1px solid rgb(255 255 255 / 0.22);
+	padding-left: 1rem;
+}
+
+.methodology-principle-points li::before {
+	display: block;
+	width: 1.25rem;
+	height: 2px;
+	margin-bottom: 0.75rem;
+	background: var(--color-gold);
+	content: '';
+}
+
+.methodology-teaching {
+	padding-block: clamp(4.5rem, 7vw, 6.8rem);
+	background: #f0eee9;
+}
+
+.methodology-page-section {
+	padding-block: clamp(4.5rem, 7vw, 6.8rem);
+}
+
+.methodology-section-heading {
+	max-width: 50rem;
+}
+
+.methodology-section-heading h2,
+.methodology-section-title,
+.methodology-characteristics-heading h2 {
+	margin-top: 0.85rem;
+	color: var(--color-heading);
+	font-size: clamp(2.45rem, 4.6vw, 4.2rem);
+	font-weight: 500;
+	letter-spacing: -0.055em;
+	line-height: 1.02;
+}
+
+.methodology-timeline {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: clamp(1rem, 1.8vw, 1.8rem);
+	margin-top: clamp(3.2rem, 5vw, 4.7rem);
+}
+
+.methodology-stage {
+	position: relative;
+	min-width: 0;
+	padding-top: 2.1rem;
+}
+
+.methodology-stage::before {
+	position: absolute;
+	top: 0.36rem;
+	left: 0.44rem;
+	right: -1.3rem;
+	height: 1px;
+	background: var(--color-line);
+	content: '';
+}
+
+.methodology-stage:last-child::before {
+	display: none;
+}
+
+.methodology-stage-marker {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: #f0eee9;
+	padding-right: 0.5rem;
+	color: var(--color-gold-deep);
+	font-family: var(--font-ui);
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+}
+
+.methodology-stage-dot {
+	width: 0.72rem;
+	height: 0.72rem;
+	border: 2px solid #f0eee9;
+	border-radius: 50%;
+	background: var(--color-gold);
+	box-shadow: 0 0 0 1px var(--color-gold);
+}
+
+.methodology-stage h3 {
+	max-width: 17ch;
+	color: var(--color-heading);
+	font-size: clamp(1.05rem, 1.35vw, 1.23rem);
+	font-weight: 650;
+	letter-spacing: -0.025em;
+	line-height: 1.25;
+}
+
+.methodology-stage p {
+	margin-top: 0.65rem;
+	color: var(--color-bark-muted);
+	font-size: 0.93rem;
+	line-height: 1.65;
+}
+
+.methodology-offerings {
+	padding-block: clamp(4.5rem, 7vw, 6.8rem);
+	background: var(--color-surface-light);
+}
+
+.methodology-offerings-heading {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.56fr);
+	align-items: center;
+	gap: clamp(2rem, 5vw, 5rem);
+	margin-bottom: clamp(2.8rem, 5vw, 4.5rem);
+}
+
+.methodology-section-title {
+	max-width: 15ch;
+}
+
+.methodology-offerings-figure {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 2.85 / 1;
+	margin: 0;
+	overflow: hidden;
+	background: #dfdbd2;
+}
+
+.methodology-offerings-figure::after {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgb(78 69 59 / 0.05), rgb(78 69 59 / 0.28));
+	content: '';
+}
+
+.methodology-offerings-photo {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 48%;
+	filter: grayscale(1) contrast(0.85);
+	opacity: 0.72;
+}
+
+.methodology-offerings-list {
+	border-top: 1px solid var(--color-line);
+}
+
+.methodology-offering {
+	display: grid;
+	grid-template-columns: minmax(13rem, 0.62fr) minmax(0, 1.38fr);
+	align-items: start;
+	gap: clamp(2rem, 7vw, 7rem);
+	border-bottom: 1px solid var(--color-line);
+	padding-block: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.methodology-offering h3 {
+	max-width: 24ch;
+	color: var(--color-primary-hover);
+	font-size: clamp(1.18rem, 1.75vw, 1.5rem);
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	line-height: 1.3;
+}
+
+.methodology-offering p {
+	max-width: 76ch;
+	color: var(--color-bark);
+	line-height: 1.75;
+}
+
+.methodology-characteristics {
+	padding-block: clamp(4.5rem, 7vw, 6.8rem);
+	background: #f0eee9;
+}
+
+.methodology-characteristics-heading {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(17rem, 0.6fr);
+	align-items: end;
+	gap: 2.5rem;
+}
+
+.methodology-characteristics-heading h2 {
+	max-width: 13ch;
+}
+
+.methodology-characteristics-heading p {
+	max-width: 25rem;
+	margin-bottom: 0.35rem;
+	color: var(--color-gold-deep);
+	font-size: clamp(1.15rem, 1.65vw, 1.4rem);
+	line-height: 1.45;
+}
+
+.methodology-characteristics-list {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	margin-top: clamp(2.8rem, 5vw, 4.5rem);
+	border-top: 1px solid var(--color-line);
+	border-bottom: 1px solid var(--color-line);
+}
+
+.methodology-characteristics-list li {
+	min-width: 0;
+	padding: 1.65rem 1.2rem 1.8rem 0;
+}
+
+.methodology-characteristics-list li + li {
+	border-left: 1px solid var(--color-line);
+	padding-left: 1.2rem;
+}
+
+.methodology-characteristic-mark {
+	display: block;
+	width: 0.55rem;
+	height: 0.55rem;
+	margin-bottom: 1.35rem;
+	transform: rotate(45deg);
+	background: var(--color-gold);
+}
+
+.methodology-characteristics-list h3 {
+	color: var(--color-heading);
+	font-size: clamp(1rem, 1.2vw, 1.12rem);
+	font-weight: 650;
+	letter-spacing: -0.025em;
+	line-height: 1.3;
+}
+
+.methodology-characteristics-list p {
+	margin-top: 0.6rem;
+	color: var(--color-bark-muted);
+	font-size: 0.9rem;
+	line-height: 1.6;
+}
+
+@media (max-width: 1080px) {
+	.methodology-hero-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+		gap: 2.5rem;
+	}
+
+	.methodology-hero-title {
+		font-size: clamp(3.6rem, 7vw, 5.5rem);
+	}
+
+	.methodology-principle-layout {
+		grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+		gap: 3rem;
+	}
+
+	.methodology-timeline {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: 2.5rem;
+	}
+
+	.methodology-stage:nth-child(3n)::before {
+		display: none;
+	}
+
+	.methodology-characteristics-list {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.methodology-characteristics-list li:nth-child(4) {
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	.methodology-characteristics-list li:nth-child(n + 4) {
+		border-top: 1px solid var(--color-line);
+	}
+}
+
+@media (max-width: 760px) {
+	.methodology-container {
+		width: min(100% - 2rem, 1320px);
+	}
+
+	.methodology-hero {
+		padding-top: 3.3rem;
+	}
+
+	.methodology-hero-layout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+	}
+
+	.methodology-hero-copy {
+		padding: 0;
+	}
+
+	.methodology-hero-title {
+		font-size: clamp(3.3rem, 13vw, 5.2rem);
+	}
+
+	.methodology-hero-deck {
+		max-width: 34ch;
+		margin-top: 1.35rem;
+	}
+
+	.methodology-hero-link {
+		margin-top: 1.3rem;
+	}
+
+	.methodology-hero-photo {
+		height: clamp(22rem, 83vw, 34rem);
+		object-position: 59% 44%;
+	}
+
+	.methodology-hero-figure::before {
+		right: -0.4rem;
+		bottom: -0.4rem;
+	}
+
+	.methodology-jump-links {
+		gap: 0 1.4rem;
+		margin-top: 2.8rem;
+	}
+
+	.methodology-jump-links a {
+		font-size: 0.78rem;
+	}
+
+	.methodology-principle-layout,
+	.methodology-offerings-heading,
+	.methodology-characteristics-heading {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.8rem;
+	}
+
+	.methodology-principle-layout {
+		gap: 2rem;
+	}
+
+	.methodology-principle-heading h2 {
+		max-width: 16ch;
+	}
+
+	.methodology-principle-points {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.methodology-principle-points li {
+		display: grid;
+		grid-template-columns: 1.3rem minmax(0, 1fr);
+		align-items: center;
+		gap: 0.8rem;
+		padding: 0.95rem 0;
+	}
+
+	.methodology-principle-points li + li {
+		border-top: 1px solid rgb(255 255 255 / 0.2);
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	.methodology-principle-points li::before {
+		margin-bottom: 0;
+	}
+
+	.methodology-timeline {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2.2rem 1.3rem;
+	}
+
+	.methodology-stage::before,
+	.methodology-stage:nth-child(3n)::before {
+		display: none;
+	}
+
+	.methodology-offerings-heading {
+		margin-bottom: 2.3rem;
+	}
+
+	.methodology-offerings-figure {
+		max-width: 35rem;
+		aspect-ratio: 3.3 / 1;
+	}
+
+	.methodology-offering {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+	}
+
+	.methodology-characteristics-list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.methodology-characteristics-list li:nth-child(4) {
+		border-left: 1px solid var(--color-line);
+		padding-left: 1.2rem;
+	}
+
+	.methodology-characteristics-list li:nth-child(odd) {
+		border-left: 0;
+		padding-left: 0;
+	}
+
+	.methodology-characteristics-list li:nth-child(n + 3) {
+		border-top: 1px solid var(--color-line);
+	}
+}
+
+@media (max-width: 480px) {
+	.methodology-container {
+		width: min(100% - 1.5rem, 1320px);
+	}
+
+	.methodology-hero-title {
+		font-size: clamp(3rem, 13vw, 4.2rem);
+	}
+
+	.methodology-jump-links {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0 0.8rem;
+	}
+
+	.methodology-jump-links a {
+		align-items: flex-start;
+		font-size: 0.73rem;
+	}
+
+	.methodology-timeline {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		margin-left: 0.35rem;
+		border-left: 1px solid var(--color-line);
+	}
+
+	.methodology-stage {
+		padding: 1.55rem 0 1.8rem 1.9rem;
+	}
+
+	.methodology-stage:last-child {
+		padding-bottom: 0;
+		border-left-color: transparent;
+	}
+
+	.methodology-stage-marker {
+		top: 0;
+		left: -0.37rem;
+		flex-direction: row;
+		gap: 0.4rem;
+		padding: 0 0 0.35rem;
+	}
+
+	.methodology-stage-dot {
+		flex: 0 0 auto;
+	}
+
+	.methodology-stage h3 {
+		max-width: none;
+	}
+
+	.methodology-characteristics-list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.methodology-characteristics-list li,
+	.methodology-characteristics-list li + li,
+	.methodology-characteristics-list li:nth-child(4),
+	.methodology-characteristics-list li:nth-child(odd) {
+		border-left: 0;
+		padding: 1.25rem 0;
+	}
+
+	.methodology-characteristics-list li + li {
+		border-top: 1px solid var(--color-line);
+	}
+
+	.methodology-characteristic-mark {
+		margin-bottom: 0.85rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.methodology-hero-link,
+	.methodology-jump-links a {
+		transition: none;
+	}
+}

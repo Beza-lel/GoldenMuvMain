@@ -1,0 +1,19 @@
+---
+interface Props {
+	/** `muted` is the 16px grey kicker, `gold` the small brand-coloured label above headings. */
+	tone?: 'muted' | 'gold' | 'bronze';
+	class?: string;
+}
+
+const { tone = 'muted', class: className } = Astro.props;
+
+const tones = {
+	muted: 'text-base font-semibold text-eyebrow opacity-76',
+	gold: 'text-label text-gold-deep',
+	bronze: 'text-label text-bronze',
+};
+---
+
+<p class:list={['tracking-label', tones[tone], className]}>
+	<slot />
+</p>

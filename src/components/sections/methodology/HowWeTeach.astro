@@ -1,0 +1,26 @@
+---
+import { teachingSteps } from '../../../data/methodology';
+---
+
+	<section class="methodology-teaching methodology-page-section" id="how-we-teach" aria-labelledby="how-we-teach-title">
+	<div class="methodology-container">
+		<div class="methodology-section-heading">
+			<p class="methodology-eyebrow">A structured model</p>
+			<h2 id="how-we-teach-title">How We Teach</h2>
+		</div>
+		<ol class="methodology-timeline" aria-label="How We Teach">
+			{
+				teachingSteps.map((step, index) => (
+					<li class="methodology-stage">
+						<div class="methodology-stage-marker">
+							<span class="methodology-stage-dot" aria-hidden="true"></span>
+							<span>{String(index + 1).padStart(2, '0')}</span>
+						</div>
+						<h3>{step.title}</h3>
+						<p>{step.description}</p>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	</section>

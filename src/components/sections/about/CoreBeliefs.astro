@@ -1,0 +1,25 @@
+---
+import { beliefs } from '../../../data/about';
+import Icon from '../../ui/Icon.astro';
+---
+
+<section class="about-section about-beliefs" id="beliefs" aria-labelledby="beliefs-title">
+	<div class="about-container">
+		<div class="about-section-heading about-section-heading-split">
+			<h2 id="beliefs-title" class="about-section-title">Our Core Beliefs</h2>
+			<p>We are committed to three beliefs:</p>
+		</div>
+
+		<ul class="about-belief-list">
+			{
+				beliefs.map((belief) => (
+					<li class="about-belief-item">
+						<Icon name={belief.icon} size={30} class="about-icon" />
+						<h3>{belief.title}</h3>
+						<p>{belief.description}</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

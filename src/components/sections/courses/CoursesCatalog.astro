@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import { courses } from '../../../data/courses';
+
+const [featuredCourse, ...otherCourses] = courses;
+
+const coursePath = (slug: string) => `/courses/${slug}`;
+---
+
+<section class="courses-catalog" id="course-catalog" aria-labelledby="courses-catalog-title">
+	<div class="container-page">
+		<article class="courses-featured" aria-labelledby="featured-course-title">
+			<figure class="courses-featured-figure">
+				<Image
+					src={featuredCourse.image}
+					alt="A participant listens during a strategic thinking course"
+					widths={[640, 960, 1280]}
+					sizes="(min-width: 1024px) 52vw, 100vw"
+					class="courses-featured-image"
+				/>
+			</figure>
+			<div class="courses-featured-copy">
+				{featuredCourse.cohort && (
+					<p class="courses-featured-status">
+						<span>{featuredCourse.cohort}</span>
+						{featuredCourse.status && <span>{featuredCourse.status}</span>}
+					</p>
+				)}
+				<h2 id="featured-course-title">{featuredCourse.title}</h2>
+				<p class="courses-featured-tagline">{featuredCourse.tagline}</p>
+				{featuredCourse.description && <p class="courses-featured-description">{featuredCourse.description}</p>}
+
+				<dl class="courses-featured-meta" aria-label="Course details">
+					<div>
+						<dt>Duration</dt>
+						<dd>{featuredCourse.duration}</dd>
+					</div>
+					<div>
+						<dt>Delivery</dt>
+						<dd>{featuredCourse.delivery}</dd>
+					</div>
+					<div>
+						<dt>Scheduling</dt>
+						<dd>{featuredCourse.scheduling}</dd>
+					</div>
+				</dl>
+
+				<div class="courses-featured-actions">
+					<a class="courses-action courses-action--gold" href={coursePath(featuredCourse.slug)}>
+						Explore course <span aria-hidden="true">↗</span>
+					</a>
+					<a class="courses-action courses-action--outline" href="/#contact">
+						Schedule a Consultation <span aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</div>
+		</article>
+
+		<div class="courses-directory">
+			<div class="courses-directory-heading">
+				<span class="courses-directory-rule" aria-hidden="true"></span>
+				<h2 id="courses-catalog-title">Explore the Courses</h2>
+			</div>
+
+			<ul class="courses-directory-list" aria-label="Available courses">
+				{otherCourses.map((course) => (
+					<li>
+						<article class="courses-directory-item">
+							<a class="courses-directory-link" href={coursePath(course.slug)}>
+								<span class="courses-directory-image-wrap">
+									<Image
+										src={course.image}
+										alt=""
+										widths={[320, 480, 640]}
+										sizes="(min-width: 1024px) 20vw, (min-width: 760px) 28vw, 30vw"
+										class="courses-directory-image"
+									/>
+								</span>
+								<span class="courses-directory-copy">
+									<span class="courses-directory-title">{course.title}</span>
+									<span class="courses-directory-tagline">{course.tagline}</span>
+									<span class="courses-directory-meta" aria-label="Course details">
+										<span>{course.duration}</span>
+										<span>{course.delivery}</span>
+										<span>{course.scheduling}</span>
+									</span>
+									<span class="courses-directory-action">View course <span aria-hidden="true">↗</span></span>
+								</span>
+							</a>
+						</article>
+					</li>
+				))}
+			</ul>
+		</div>
+	</div>
+</section>

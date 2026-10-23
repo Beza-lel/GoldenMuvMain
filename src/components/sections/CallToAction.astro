@@ -1,0 +1,28 @@
+---
+import { ctaCards } from '../../data/home';
+import Heading from '../ui/Heading.astro';
+---
+
+<section class="home-pathways" id="programmes" aria-labelledby="pathways-title">
+	<div class="container-page">
+		<div class="home-pathways-heading">
+			<span class="home-section-mark" aria-hidden="true"></span>
+			<Heading id="pathways-title" class="home-section-title">
+				Ready to Build Lasting Institutional Impact?
+			</Heading>
+		</div>
+		<ul class="home-pathway-list">
+			{
+				ctaCards.map((card) => (
+					<li class="home-pathway">
+						<h3>{card.title}</h3>
+						<p>{card.description}</p>
+						<a href={card.cta.href} class="home-pathway-link">
+							{card.cta.label}<span aria-hidden="true">↗</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

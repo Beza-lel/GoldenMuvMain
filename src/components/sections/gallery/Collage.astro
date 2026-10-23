@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { GalleryTab } from '../../../data/gallery';
+
+interface Props {
+	tab: GalleryTab;
+	/** Eager-load only the first few photos in the initially visible collection. */
+	priority?: boolean;
+}
+
+const { tab, priority } = Astro.props;
+---
+
+
+
+<ul class="gallery-masonry">
+	{
+		tab.photos.map((photo, index) => {
+			const alt = `${tab.subject}, ${index + 1} of ${tab.photos.length}`;
+
+			return (
+				<li class="gallery-photo-item">
+					<button
+						type="button"
+						class="gallery-photo"
+						aria-label={`Open enlarged view of ${alt}`}
+						data-gallery-photo
+						data-full-src={photo.src}
+						data-alt={alt}
+						data-image-width={photo.width}
+						data-image-height={photo.height}
+					>
+						<span class="gallery-photo-image">
+							<Image
+								src={photo}
+								alt={alt}
+								widths={[320, 480, 640, 828]}
+								sizes="(min-width: 1280px) 420px, (min-width: 768px) 33vw, 50vw"
+								loading={priority && index < 3 ? 'eager' : 'lazy'}
+								decoding="async"
+							/>
+						</span>
+						<span class="gallery-photo-open" aria-hidden="true">+</span>
+					</button>
+				</li>
+			);
+		})
+	}
+</ul>

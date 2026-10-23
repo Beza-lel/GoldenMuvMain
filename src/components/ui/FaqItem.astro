@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	question: string;
+	answer: string;
+}
+
+const { question, answer } = Astro.props;
+
+const row = 'flex w-full items-center justify-between gap-6 py-6 text-left';
+const title = 'text-h3 leading-snug font-semibold text-bark';
+---
+
+<details class="group border-b border-line">
+	<summary class:list={[row, 'cursor-pointer list-none [&::-webkit-details-marker]:hidden']}>
+		<span class={title}>{question}</span>
+		<Icon
+			name="chevron-circle-down"
+			size={32}
+			class="transition-transform duration-200 group-open:rotate-180"
+		/>
+	</summary>
+	<p class="max-w-[60ch] pb-6 leading-relaxed text-bark">{answer}</p>
+</details>

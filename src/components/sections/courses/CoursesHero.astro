@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import hero from '../../../assets/images/courses/hero.jpg';
+import { coursesIntro } from '../../../data/courses';
+---
+
+<section class="courses-opening" aria-labelledby="courses-title">
+	<div class="container-page">
+		<div class="courses-opening-layout">
+			<div class="courses-opening-copy">
+				<span class="courses-opening-rule" aria-hidden="true"></span>
+				<h1 id="courses-title">Our Courses</h1>
+				<p>{coursesIntro}</p>
+				<a class="courses-opening-link" href="#course-catalog">
+					Explore the courses <span aria-hidden="true">↓</span>
+				</a>
+			</div>
+			<figure class="courses-opening-figure">
+				<Image
+					src={hero}
+					alt="A GLA facilitator leads a professional course in a classroom"
+					widths={[640, 960, 1440]}
+					sizes="(min-width: 1024px) 54vw, 100vw"
+					loading="eager"
+					fetchpriority="high"
+					class="courses-opening-image"
+				/>
+			</figure>
+		</div>
+	</div>
+</section>

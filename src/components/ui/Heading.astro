@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Level = 'h1' | 'h2' | 'h3';
+
+interface Props extends Omit<HTMLAttributes<'h2'>, 'class'> {
+	as?: Level;
+	/** Visual style. Defaults to the semantic level. */
+	look?: 'display' | 'section' | 'feature' | 'title' | 'card';
+	class?: string;
+}
+
+const { as: Tag = 'h2', look, class: className, ...rest } = Astro.props;
+
+const defaults: Record<Level, NonNullable<Props['look']>> = {
+	h1: 'display',
+	h2: 'section',
+	h3: 'card',
+};
+
+const looks = {
+	display: 'text-4xl font-bold sm:text-5xl lg:text-display',
+	section: 'text-4xl font-bold md:text-h2',
+	feature: 'text-[2rem] leading-[1.3] font-bold',
+	title: 'text-2xl leading-snug font-semibold',
+	card: 'text-h3 font-semibold text-ink',
+};
+---
+
+<Tag class:list={[looks[look ?? defaults[Tag]], className]} {...rest}>
+	<slot />
+</Tag>

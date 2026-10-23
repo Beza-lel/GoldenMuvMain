@@ -1,0 +1,48 @@
+---
+import { consultingDisciplines } from '../../../data/frameworks';
+import FrameworkIcon from './FrameworkIcon.astro';
+---
+
+<section class="frameworks-section frameworks-consulting" id="consulting-excellence" aria-labelledby="consulting-excellence-title">
+	<div class="frameworks-container">
+		<div class="frameworks-consulting-intro">
+			<h2 id="consulting-excellence-title">Consulting Excellence Model</h2>
+			<p class="frameworks-section-subtitle">The Discipline of Advisory Work</p>
+			<div class="frameworks-consulting-copy">
+				<p>
+					Consulting is a discipline. It is not sufficient to be intelligent, well-informed or
+					hard-working. Consulting excellence requires structured methodology applied with rigor.
+				</p>
+				<p>The Consulting Excellence Model breaks consulting into six interconnected disciplines:</p>
+			</div>
+		</div>
+
+		<div class="frameworks-consulting-layout">
+			<ul class="frameworks-discipline-list" aria-label="Six interconnected consulting disciplines">
+				{
+					consultingDisciplines.map((discipline) => (
+						<li>
+							<div class="frameworks-list-item-heading">
+								<FrameworkIcon name={discipline.icon} />
+								<h3>{discipline.title}</h3>
+							</div>
+						</li>
+					))
+				}
+			</ul>
+
+			<aside class="frameworks-discipline-integration" aria-labelledby="discipline-integration-title">
+				<h3 id="discipline-integration-title">How These Disciplines Integrate</h3>
+				<p>
+					A consultant who can structure a problem but cannot design research will generate poor
+					evidence. A consultant with good analysis but poor writing cannot influence decisions. A
+					consultant with all technical skills but no client discipline will damage relationships.
+				</p>
+				<p>
+					Consulting excellence is the integration of all six disciplines applied together,
+					consistently, with high standards.
+				</p>
+			</aside>
+		</div>
+	</div>
+</section>

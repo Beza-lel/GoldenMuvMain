@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import banner from '../../../assets/images/frameworks/banner.jpg';
+import { frameworkIntegration } from '../../../data/frameworks';
+
+const frameworkTargets = [
+	'four-dimensions',
+	'strategic-leadership',
+	'consulting-excellence',
+	'institutional-performance',
+];
+---
+
+<section class="frameworks-intro" aria-labelledby="frameworks-title">
+	<div class="frameworks-container">
+		<div class="frameworks-intro-heading">
+			<p class="frameworks-eyebrow">Proprietary frameworks</p>
+			<h1 id="frameworks-title" class="frameworks-page-title">
+				GLA Frameworks &amp; <span>Proprietary Models</span>
+			</h1>
+		</div>
+
+		<div class="frameworks-intro-layout">
+			<figure class="frameworks-intro-figure">
+				<Image
+					src={banner}
+					alt="A hand placing a wooden block among a row of blocks"
+					widths={[640, 960, 1280]}
+					sizes="(min-width: 1024px) 42vw, 100vw"
+					loading="eager"
+					fetchpriority="high"
+					class="frameworks-intro-image"
+				/>
+			</figure>
+
+			<div class="frameworks-integration" aria-labelledby="frameworks-integration-title">
+				<div class="frameworks-integration-heading">
+					<h2 id="frameworks-integration-title">How Frameworks Integrate: The GLA Methodology</h2>
+					<p>The four frameworks work together to create coherence across all GLA offerings:</p>
+				</div>
+
+				<ol class="frameworks-integration-list">
+					{
+						frameworkIntegration.map((entry, index) => {
+							const [framework, role] = entry.split(' = ');
+							return (
+								<li>
+									<a href={`#${frameworkTargets[index]}`}>
+										<span class="frameworks-integration-name">{framework}</span>
+										<span class="frameworks-integration-equals" aria-hidden="true">=</span>
+										<span class="frameworks-integration-role">{role}</span>
+										<span class="frameworks-integration-arrow" aria-hidden="true">↗</span>
+									</a>
+								</li>
+							);
+						})
+					}
+				</ol>
+
+				<p class="frameworks-integration-conclusion">
+					Together, these frameworks mean every course, programme and coaching engagement develops
+					capability within a coherent system.
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
