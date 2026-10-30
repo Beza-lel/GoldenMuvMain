@@ -8,7 +8,7 @@ export interface SocialLink {
 }
 
 export const site = {
-	name: 'GoldenMuv Learning Academy',
+	name: 'Goldenmuv Leadership Academy',
 	shortName: 'GLA',
 	description:
 		'Goldenmuv Leadership Academy prepares executives, senior managers and future consultants to shape the institutions they serve.',

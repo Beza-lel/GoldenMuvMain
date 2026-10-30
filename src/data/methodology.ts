@@ -37,23 +37,40 @@ export const teachingSteps = [
 export const offerings = [
 	{
 		title: 'In Programmes (ILP, NLP, SLM)',
-		description:
-			'Expert-led sessions establish frameworks. Institutional case work focuses on real challenges. Peer dialogue with fellow executives creates perspective. Reflection sessions connect learning to current leadership challenges. Completion is based on active participation and engagement.',
+		points: [
+			'Expert-led sessions establish frameworks.',
+			'Institutional case work focuses on real challenges.',
+			'Peer dialogue with fellow executives creates perspective.',
+			'Reflection sessions connect learning to current leadership challenges.',
+			'Completion is based on active participation and engagement.',
+		],
 	},
 	{
 		title: 'In Courses',
-		description:
-			'Input establishes frameworks. Exercises and discussion apply learning. Blended delivery maintains engagement. Completion-based assessment confirms learning.',
+		points: [
+			'Input establishes frameworks.',
+			'Exercises and discussion apply learning.',
+			'Blended delivery maintains engagement.',
+			'Completion-based assessment confirms learning.',
+		],
 	},
 	{
 		title: 'In CCP',
-		description:
-			'Modules introduce consulting disciplines. Real consulting cases form the core. Peer cohorts provide feedback and a learning community. Strategic 1-on-1s with Goldenmuv Consultants customize learning. Assessment verifies competence across consulting disciplines.',
+		points: [
+			'Modules introduce consulting disciplines.',
+			'Real consulting cases form the core.',
+			'Peer cohorts provide feedback and a learning community.',
+			'Strategic 1-on-1s with Goldenmuv Consultants customize learning.',
+			'Assessment verifies competence across consulting disciplines.',
+		],
 	},
 	{
 		title: 'In Coaching',
-		description:
-			'Structured conversations apply frameworks to real challenges. Reflection supports capability development. Accountability structures ensure learning translates to action.',
+		points: [
+			'Structured conversations apply frameworks to real challenges.',
+			'Reflection supports capability development.',
+			'Accountability structures ensure learning translates to action.',
+		],
 	},
 ];
 

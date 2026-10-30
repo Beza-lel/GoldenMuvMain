@@ -3,7 +3,7 @@ import type { IconName } from '../lib/icons';
 export const stats = [
 	{ value: '1k+', label: ['Leaders and professionals', 'trained in one year'], tone: 'light' },
 	{ value: '₦300M', label: ['Worth of CSR training delivered'], tone: 'light', currency: true },
-	{ value: '500+', label: ['NGOs and MDAs and businesses supported'], tone: 'dark' },
+	{ value: '500+', label: ['NGOs, MDAs, and Businesses supported'], tone: 'dark' },
 ] as const;
 
 export const beginItems: {
@@ -51,7 +51,8 @@ export const whyItems: { icon: IconName; title: string }[] = [
 
 export const advantageParagraphs = [
 	'GLA professionals create lasting institutional value.',
-	'They are trusted to lead complex organizations. They advise with authority. They progress confidently to the next level.',
+	'They are trusted to lead complex organizations. They advise with authority.',
+	'They progress confidently to the next level.',
 	'This is what three years of structured learning, proprietary frameworks and peer community creates.',
 ];
 
@@ -121,9 +122,9 @@ export const faqs: Faq[] = [
 	},
 	{
 		question:
-			'What is the relationship between Goldenmuv Learning Academy and Goldenmuv Premium Consulting?',
+			'What is the relationship between Goldenmuv Leadership Academy and Goldenmuv Premium Consulting?',
 		answer:
-			'Goldenmuv Premium Consulting advises corporations, governments and nonprofits on strategy, organizational transformation and institutional performance. Goldenmuv Learning Academy develops the professionals who lead and advise those institutions, using the same methodology and professional standards.',
+			'Goldenmuv Premium Consulting advises corporations, governments and nonprofits on strategy, organizational transformation and institutional performance. Goldenmuv Leadership Academy develops the professionals who lead and advise those institutions, using the same methodology and professional standards.',
 	},
 	{
 		question: 'How do I start?',

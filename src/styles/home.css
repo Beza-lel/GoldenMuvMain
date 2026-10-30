@@ -355,7 +355,7 @@
 .home-advantage-image-wrap {
 	order: 2;
 	min-height: 460px;
-	aspect-ratio: 1.1;
+	aspect-ratio: 1.44;
 }
 
 .home-advantage-image {
@@ -389,6 +389,12 @@
 	font-size: clamp(1.3rem, 2vw, 1.75rem);
 	font-weight: 500;
 	line-height: 1.35;
+}
+
+@media (min-width: 1001px) {
+	.home-advantage-progression {
+		display: block;
+	}
 }
 
 .home-proof {
@@ -924,7 +930,7 @@
 
 	.home-why-image-wrap,
 	.home-advantage-image-wrap {
-		aspect-ratio: 1.08;
+		aspect-ratio: 1.4;
 	}
 
 	.home-why-content {

@@ -16,13 +16,17 @@ import Heading from '../ui/Heading.astro';
 			<Eyebrow>Institutional Impact. Credibility. Progression.</Eyebrow>
 			<div class="home-advantage-paragraphs">
 				<p class="home-advantage-lead">{advantageParagraphs[0]}</p>
-				<p>{advantageParagraphs[1]} {advantageParagraphs[2]}</p>
+				<p>
+					{advantageParagraphs[1]}
+					<span class="home-advantage-progression">{advantageParagraphs[2]}</span>
+					{advantageParagraphs[3]}
+				</p>
 			</div>
 		</div>
 		<figure class="home-advantage-image-wrap">
 			<Image
 				src={advantage}
-				alt="Three GLA alumni seated together"
+				alt="Five GLA professionals standing together"
 				widths={[640, 960, 1280]}
 				sizes="(min-width: 900px) 46vw, 100vw"
 				loading="lazy"

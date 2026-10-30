@@ -50,7 +50,7 @@ export const gapStory = {
 
 export const relationshipParagraphs = [
 	'Goldenmuv Premium Consulting advises institutions (corporations, governments, nonprofits) on strategy, organizational transformation and institutional performance.',
-	'Goldenmuv Learning Academy develops the professionals who lead and advise those institutions.',
+	'Goldenmuv Leadership Academy develops the professionals who lead and advise those institutions.',
 	'The same methodology, the same professional excellence standards, not abstract theory.',
 ];
 

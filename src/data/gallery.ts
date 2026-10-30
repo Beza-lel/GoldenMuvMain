@@ -37,13 +37,13 @@ export interface GalleryTab {
 
 export const galleryIntro = {
 	title: 'Gallery',
-	body: "Explore photos from GLA's SLM and NLA sessions and graduations.",
+	body: "Explore photos from GLA's SLM and NLP sessions and graduations.",
 };
 
 export const galleryHeroMoments = [
 	{
 		photo: nlaPhotos1,
-		alt: 'A participant shares ideas during an NLA session.',
+		alt: 'A participant shares ideas during an NLP session.',
 	},
 	{
 		photo: slmGrad1,
@@ -66,14 +66,14 @@ export const galleryTabs: GalleryTab[] = [
 	},
 	{
 		id: 'nla-photos',
-		label: 'NLA Sessions',
-		subject: 'NLA session',
+		label: 'NLP Sessions',
+		subject: 'NLP session',
 		photos: [nlaPhotos1, nlaPhotos2, nlaPhotos3, nlaPhotos4, nlaPhotos5, nlaPhotos6, nlaPhotos7],
 	},
 	{
 		id: 'nla-grad',
-		label: 'NLA Graduations',
-		subject: 'NLA graduation',
+		label: 'NLP Graduations',
+		subject: 'NLP graduation',
 		photos: [nlaGrad1, nlaGrad2, nlaGrad3, nlaGrad4, nlaGrad5, nlaGrad6, nlaGrad7],
 	},
 ];
