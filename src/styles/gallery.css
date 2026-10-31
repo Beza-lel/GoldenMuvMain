@@ -150,8 +150,18 @@
 }
 
 .gallery-filter-bar {
+	position: sticky;
+	top: 5rem;
+	z-index: 30;
 	border-top: 1px solid var(--color-line);
 	border-bottom: 1px solid var(--color-line);
+	background: var(--color-surface-light);
+}
+
+@media (min-width: 768px) {
+	.gallery-filter-bar {
+		top: 6rem;
+	}
 }
 
 .gallery-filter-list {
