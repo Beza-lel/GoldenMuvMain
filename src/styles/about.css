@@ -91,12 +91,12 @@
 }
 
 .about-hero-image {
-	aspect-ratio: 1.5 / 1;
+	aspect-ratio: 1.75 / 1;
 	width: 100%;
 }
 
 .about-hero-image img {
-	object-position: center;
+	object-position: center top;
 }
 
 .about-gap {
@@ -718,14 +718,6 @@
 		font-size: clamp(3rem, 9vw, 4.5rem);
 	}
 
-	.about-hero-image {
-		aspect-ratio: 1.5 / 1;
-	}
-
-	.about-hero-image img {
-		object-position: center;
-	}
-
 	.about-gap-item {
 		grid-template-columns: 2.4rem minmax(0, 1fr);
 		gap: 0.7rem 1.1rem;
@@ -822,10 +814,6 @@
 
 	.about-hero-title {
 		font-size: clamp(2.55rem, 12vw, 3.6rem);
-	}
-
-	.about-hero-image {
-		aspect-ratio: 1.5 / 1;
 	}
 
 	.about-gap-images {

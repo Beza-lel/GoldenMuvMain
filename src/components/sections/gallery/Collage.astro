@@ -16,7 +16,7 @@ const { tab, priority } = Astro.props;
 <ul class="gallery-masonry">
 	{
 		tab.photos.map((photo, index) => {
-			const alt = `${tab.subject}, ${index + 1} of ${tab.photos.length}`;
+			const alt = `${tab.subject} ${index + 1} of ${tab.photos.length}`;
 
 			return (
 				<li class="gallery-photo-item">
